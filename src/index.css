@@ -203,3 +203,54 @@
   /* Executive code highlighting */
   .code-executive {
     @apply bg-slate-900/60 border border-slate-800/50 rounded-xl p-6 font-mono text-sm
+           backdrop-blur-sm shadow-inner;
+  }
+
+  .syntax-keyword { @apply text-purple-400 font-medium; }
+  .syntax-string { @apply text-emerald-400; }
+  .syntax-number { @apply text-orange-400; }
+  .syntax-comment { @apply text-slate-500 italic; }
+  .syntax-function { @apply text-blue-400 font-medium; }
+  .syntax-variable { @apply text-indigo-300; }
+  .syntax-operator { @apply text-slate-300; }
+
+  /* Premium status indicators */
+  .status-online {
+    @apply relative inline-flex h-3 w-3 rounded-full bg-emerald-400;
+  }
+
+  .status-online::before {
+    content: '';
+    @apply absolute inset-0 rounded-full bg-emerald-400 animate-ping;
+  }
+
+  /* Executive badges */
+  .badge-executive {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium
+           bg-blue-500/10 text-blue-300 border border-blue-500/20 backdrop-blur-sm;
+  }
+
+  .badge-premium {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium
+           bg-gradient-to-r from-purple-500/10 to-indigo-500/10 
+           text-purple-300 border border-purple-500/20 backdrop-blur-sm;
+  }
+}
+
+@layer utilities {
+  /* Premium glass effects */
+  .glass-executive {
+    @apply bg-white/5 backdrop-blur-2xl border border-white/10;
+  }
+
+  .glass-dark-executive {
+    @apply bg-slate-900/20 backdrop-blur-2xl border border-slate-700/20;
+  }
+
+  /* Executive gradients */
+  .gradient-executive {
+    @apply bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600;
+  }
+
+  .gradient-text-executive {
+    @apply bg-gradient-to-r from-slate-200 via-blue-200 to-indigo-200 bg-clip-text text-transparent;
