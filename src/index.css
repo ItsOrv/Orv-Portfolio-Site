@@ -254,3 +254,54 @@
 
   .gradient-text-executive {
     @apply bg-gradient-to-r from-slate-200 via-blue-200 to-indigo-200 bg-clip-text text-transparent;
+  }
+
+  .gradient-text-accent {
+    @apply bg-gradient-to-r from-blue-400 via-purple-400 to-indigo-400 bg-clip-text text-transparent;
+  }
+
+  /* Premium animations */
+  .animate-fade-in-executive {
+    animation: fadeInExecutive 0.8s ease-out forwards;
+  }
+
+  .animate-slide-up-executive {
+    animation: slideUpExecutive 0.8s ease-out forwards;
+  }
+
+  .animate-scale-in-executive {
+    animation: scaleInExecutive 0.6s ease-out forwards;
+  }
+
+  /* Hover utilities */
+  .hover-lift-executive {
+    @apply transition-transform duration-300 hover:scale-[1.02] hover:-translate-y-1;
+  }
+
+  .hover-glow-executive {
+    @apply transition-all duration-300 hover:shadow-glow-blue;
+  }
+
+  /* Executive grid patterns */
+  .grid-executive {
+    background-image: 
+      radial-gradient(circle at 1px 1px, rgba(59, 130, 246, 0.15) 1px, transparent 0);
+    background-size: 40px 40px;
+  }
+
+  /* Premium noise texture */
+  .noise-texture {
+    @apply relative;
+  }
+
+  .noise-texture::before {
+    content: '';
+    @apply absolute inset-0 opacity-20 mix-blend-overlay pointer-events-none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.4'/%3E%3C/svg%3E");
+  }
+
+  /* Executive focus states */
+  .focus-executive {
+    @apply focus:outline-none focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500/50;
+  }
+}
