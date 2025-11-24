@@ -65,3 +65,69 @@ const content = {
       { prompt: '$', command: 'ls -la featured/', blink: true },
     ],
     heading: 'Featured Projects',
+    subheading: 'A collection of my latest work and experiments',
+    list: [
+      {
+        title: 'Telegram Panel',
+        description: 'Comprehensive tool to manage multiple Telegram accounts, monitor groups/channels for keywords, and automatically forward messages to designated channels.',
+        tech: ['Python', 'Telethon', 'Telegram API', 'Automation'],
+        status: 'Live',
+      },
+      {
+        title: 'Telegram Chain Store',
+        description: 'Versatile Telegram bot designed for seamless e-commerce experiences. Handle transactions directly through Telegram.',
+        tech: ['Python', 'Telegram Bot', 'E-commerce', 'Payment Integration'],
+        status: 'Live',
+      },
+      {
+        title: 'AI PDF Translate',
+        description: 'AI-powered PDF translation tool using advanced machine learning techniques.',
+        tech: ['Python', 'AI/ML', 'PDF Processing', 'Translation'],
+        status: 'Live',
+      },
+      {
+        title: 'Orv Telegram Proxy',
+        description: 'Telegram proxy grabber script for enhanced connectivity and security.',
+        tech: ['Python', 'Proxy Management', 'Telegram', 'Networking'],
+        status: 'Live',
+      },
+      {
+        title: 'Molecular Docking Journey',
+        description: 'Scientific computing project focused on molecular docking and bioinformatics.',
+        tech: ['Python', 'Jupyter Notebook', 'Bioinformatics', 'Scientific Computing'],
+        status: 'In Progress',
+      },
+      {
+        title: 'AI Shop Assistant',
+        description: 'Intelligent shopping assistant powered by artificial intelligence.',
+        tech: ['Python', 'AI/ML', 'E-commerce', 'Chatbot'],
+        status: 'Live',
+      },
+    ],
+  },
+  contact: {
+    terminalName: 'contact-terminal',
+    terminalCommands: [
+      { prompt: '$', command: 'ping contact@orv.dev' },
+      { prompt: '$', command: 'initiate-connection', blink: true },
+    ],
+    heading: "Let's Connect",
+    subheading: 'Ready to discuss your next project or collaboration',
+    info: [
+      { icon: 'blue', label: 'contact@orv.dev' },
+      { icon: 'purple', label: 'GitHub: github.com/ItsOrv' },
+      { icon: 'indigo', label: 'Telegram: t.me/Pouria_Orv' },
+    ],
+  },
+  footer: {
+    status: 'System Status: Online',
+    copyright: '© 2025 Orv. All rights reserved.',
+    tech: 'Built with React, TypeScript, Tailwind CSS, Framer Motion, GSAP & Lenis.',
+    eof: 'EOF',
+  },
+};
+
+// Named exports for components
+export const { hero, about, skills, projects, contact, footer } = content;
+
+export default content; 
