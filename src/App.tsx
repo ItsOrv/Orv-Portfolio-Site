@@ -47,3 +47,52 @@ function App() {
 
     // Fixed GSAP animations - no jumping
     const sections = gsap.utils.toArray('.executive-section')
+    
+    sections.forEach((section: any, index: number) => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 90%',
+          end: 'bottom 10%',
+          toggleActions: 'play none none reverse',
+          once: false, // Allow re-triggering
+        }
+      })
+
+      // Smooth entrance animation without jumping
+      gsap.set(section, { 
+        opacity: 0, 
+        y: 50,
+        scale: 0.98,
+      })
+
+      tl.to(section, { 
+        opacity: 1, 
+        y: 0, 
+        scale: 1,
+        duration: 1,
+        ease: 'power2.out',
+        delay: index * 0.1 // Stagger effect
+      })
+    })
+
+    // Smooth navigation scrolling
+    const navLinks = document.querySelectorAll('a[href^="#"]')
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault()
+        const targetId = (e.target as HTMLAnchorElement).getAttribute('href')?.slice(1)
+        if (targetId) {
+          const target = document.getElementById(targetId)
+          if (target) {
+            lenis.scrollTo(target, {
+              offset: -100, // Account for header
+              duration: 2,
+            })
+          }
+        }
+      })
+    })
+
+    return () => {
+      lenis.destroy()
