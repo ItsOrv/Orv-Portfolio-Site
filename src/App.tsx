@@ -96,3 +96,52 @@ function App() {
 
     return () => {
       lenis.destroy()
+      ScrollTrigger.getAll().forEach(trigger => trigger.kill())
+    }
+  }, [])
+
+  return (
+    <div ref={containerRef} className="relative overflow-hidden">
+      {/* Enhanced Executive Background System */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        {/* Advanced animated gradient mesh */}
+        <div className="absolute inset-0">
+          <motion.div 
+            style={{ x: meshMove1, y: meshMove2 }}
+            className="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"
+          />
+          <motion.div 
+            style={{ x: meshMove2, y: meshMove1, rotate: gradientRotation }}
+            className="absolute top-1/3 right-1/4 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl"
+          />
+          <motion.div 
+            style={{ x: meshMove1, y: meshMove2 }}
+            className="absolute bottom-1/4 left-1/3 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl"
+          />
+        </div>
+
+        {/* Enhanced executive grid pattern */}
+        <motion.div 
+          style={{ y: backgroundY, rotate: gradientRotation }}
+          className="absolute inset-0 grid-executive opacity-20"
+        />
+        
+        {/* Animated noise texture overlay */}
+        <motion.div 
+          style={{ opacity: useTransform(scrollYProgress, [0, 1], [0.4, 0.2]) }}
+          className="absolute inset-0 noise-texture"
+        />
+
+        {/* Premium floating particles with scroll animation */}
+        <div className="absolute inset-0">
+          {[...Array(20)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute w-2 h-2 bg-blue-400/30 rounded-full"
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+                y: useTransform(scrollYProgress, [0, 1], [0, -100 * Math.random()]),
+              }}
+              animate={{
+                y: [-10, 10],
