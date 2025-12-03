@@ -145,3 +145,52 @@ function App() {
               }}
               animate={{
                 y: [-10, 10],
+                opacity: [0.3, 0.7, 0.3],
+              }}
+              transition={{
+                duration: 3 + Math.random() * 2,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: Math.random() * 2,
+              }}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Executive Navigation Header */}
+      <motion.header 
+        style={{ opacity: headerOpacity }}
+        className="nav-executive"
+      >
+        <div className="container mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-2">
+              <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
+              <span className="font-mono text-sm text-slate-400">Orv.dev</span>
+            </div>
+            <nav className="hidden md:flex items-center space-x-8">
+              {['About', 'Skills', 'Projects', 'Contact'].map((item) => (
+                <a
+                  key={item}
+                  href={`#${item.toLowerCase()}`}
+                  className="text-sm font-medium text-slate-400 hover:text-slate-200 transition-colors duration-200"
+                >
+                  {item}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </div>
+      </motion.header>
+
+      {/* Executive Progress Indicator */}
+      <div className="fixed top-0 left-0 right-0 h-1 bg-slate-900/50 z-50 backdrop-blur-xl">
+        <motion.div
+          className="h-full bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 shadow-glow-blue"
+          style={{ width: progressWidth }}
+        />
+      </div>
+
+      {/* Main Executive Content */}
+      <main className="relative z-10">
