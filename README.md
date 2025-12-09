@@ -1,55 +1,58 @@
-# React + TypeScript + Vite
+# Orv Portfolio Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, interactive portfolio website built with React, TypeScript, and advanced web technologies. Features a terminal-inspired design with smooth animations and professional styling.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Terminal-Inspired Design**: Modern terminal aesthetic with typing animations
+- **Smooth Animations**: Powered by Framer Motion and GSAP
+- **Responsive Design**: Fully responsive across all devices
+- **Interactive Elements**: Terminal playground, typing sounds, background music
+- **Professional Sections**: About, Skills, Projects, Contact sections
+- **Customizable Content**: All content managed through `src/content.ts`
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Frontend**: React 18, TypeScript
+- **Build Tool**: Vite
+- **Styling**: Tailwind CSS
+- **Animations**: Framer Motion, GSAP, ScrollTrigger
+- **Smooth Scrolling**: Lenis
+- **Audio**: Custom typing sounds and background music
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 📁 Project Structure
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── components/          # React components
+│   ├── AboutSection.tsx
+│   ├── SkillsSection.tsx
+│   ├── ProjectsSection.tsx
+│   ├── ContactSection.tsx
+│   ├── BootScreen.tsx
+│   ├── HeroTerminal.tsx
+│   ├── BackgroundMusic.tsx
+│   ├── TerminalPlayground.tsx
+│   └── ...
+├── content.ts          # All customizable content
+├── App.tsx            # Main application component
+├── main.tsx           # React entry point
+└── index.css          # Global styles and Tailwind
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🎨 Design Features
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- **Glass Morphism**: Modern glass effects and blur
+- **Gradient Backgrounds**: Dynamic animated gradients
+- **Terminal Headers**: macOS-style terminal windows
+- **Progress Bars**: Animated skill progress indicators
+- **Hover Effects**: Smooth hover animations
+- **Particle System**: Floating animated particles
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
+## 🚀 Getting Started
+
+### Prerequisites
+
     extends: [
       // Other configs...
       // Enable lint rules for React
