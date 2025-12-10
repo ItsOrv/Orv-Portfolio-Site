@@ -53,20 +53,49 @@ src/
 
 ### Prerequisites
 
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone https://github.com/ItsOrv/Orv-Site.git
+cd Orv-Site
 ```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Start development server:
+```bash
+npm run dev
+```
+
+4. Open [http://localhost:5173](http://localhost:5173) in your browser
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+## 📝 Customization
+
+All content is centralized in `src/content.ts`. You can easily modify:
+
+- Profile information
+- Skills and expertise levels
+- Project details
+- Contact information
+- Section headings and descriptions
+
+## 🎯 Sections
+
+- **Hero**: Animated terminal with typing effect
+- **About**: Professional background and focus areas
+- **Skills**: Interactive skill bars with progress
+- **Projects**: Featured projects with tech stack
+- **Contact**: Contact information and social links
