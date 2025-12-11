@@ -99,3 +99,54 @@ All content is centralized in `src/content.ts`. You can easily modify:
 - **Skills**: Interactive skill bars with progress
 - **Projects**: Featured projects with tech stack
 - **Contact**: Contact information and social links
+
+## 🔧 Development
+
+### Available Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+- `npm run lint` - Run ESLint
+
+### Key Components
+
+- **App.tsx**: Main application with routing and animations
+- **content.ts**: Centralized content management
+- **index.css**: Global styles and Tailwind configuration
+
+## 📱 Responsive Design
+
+The website is fully responsive and optimized for:
+- Desktop (1920px+)
+- Laptop (1366px)
+- Tablet (768px)
+- Mobile (375px)
+
+## 🎵 Audio Features
+
+- Typing sound effects
+- Background music player
+- Audio controls and mute functionality
+
+## 🌟 Performance
+
+- Optimized animations with GSAP
+- Smooth scrolling with Lenis
+- Efficient React rendering
+- Minimal bundle size
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## 👨‍💻 Author
+
+**Orv** - Full-Stack Developer | Cybersecurity, AI & Telegram Bot Developer
+
+- GitHub: [@ItsOrv](https://github.com/ItsOrv)
+- Telegram: [@Pouria_Orv](https://t.me/Pouria_Orv)
+
+---
+
+Built with ❤️ using React, TypeScript, and modern web technologies.
