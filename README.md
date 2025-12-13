@@ -82,6 +82,54 @@ npm run dev
 npm run build
 ```
 
+## Deployment
+
+### Netlify (Recommended)
+
+1. Build the project:
+```bash
+npm run build
+```
+
+2. Deploy to Netlify:
+   - Connect your GitHub repository to Netlify
+   - Set build command: `npm run build`
+   - Set publish directory: `dist`
+   - Deploy automatically on push to main branch
+
+### Vercel
+
+1. Install Vercel CLI:
+```bash
+npm i -g vercel
+```
+
+2. Deploy:
+```bash
+vercel
+```
+
+### GitHub Pages
+
+1. Add to package.json:
+```json
+{
+  "homepage": "https://yourusername.github.io/repository-name",
+  "scripts": {
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
+  }
+}
+```
+
+2. Install gh-pages:
+```bash
+npm install --save-dev gh-pages
+```
+
+3. Deploy:
+```bash
+npm run deploy
 ## Customization
 
 All content is centralized in `src/content.ts`. You can easily modify:
