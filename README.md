@@ -130,6 +130,19 @@ npm install --save-dev gh-pages
 3. Deploy:
 ```bash
 npm run deploy
+```
+
+### Manual Deployment
+
+1. Build the project:
+```bash
+npm run build
+```
+
+2. Upload the `dist` folder to your web server
+
+3. Configure your server to serve `index.html` for all routes (SPA routing)
+
 ## Customization
 
 All content is centralized in `src/content.ts`. You can easily modify:
@@ -183,17 +196,6 @@ The website is fully responsive and optimized for:
 - Smooth scrolling with Lenis
 - Efficient React rendering
 - Minimal bundle size
-
-## License
-
-This project is open source and available under the MIT License.
-
-## Author
-
-**Orv** - Full-Stack Developer | Cybersecurity, AI & Telegram Bot Developer
-
-- GitHub: [@ItsOrv](https://github.com/ItsOrv)
-- Telegram: [@Pouria_Orv](https://t.me/Pouria_Orv)
 
 ---
 
