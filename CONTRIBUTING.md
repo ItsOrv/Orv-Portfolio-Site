@@ -79,3 +79,51 @@ src/
 - Ensure responsive design
 - Test on multiple screen sizes
 
+### Testing
+
+- Write tests for new components
+- Use React Testing Library
+- Test user interactions and accessibility
+- Maintain good test coverage
+
+```bash
+# Run tests
+npm run test
+
+# Run tests with coverage
+npm run test:coverage
+
+# Run tests in watch mode
+npm run test:watch
+```
+
+### Performance
+
+- Use lazy loading for components
+- Optimize images and assets
+- Minimize bundle size
+- Monitor Core Web Vitals
+- Use proper caching strategies
+
+### Accessibility
+
+- Add ARIA labels and roles
+- Ensure keyboard navigation
+- Test with screen readers
+- Maintain color contrast ratios
+- Use semantic HTML elements
+
+## Content Management
+
+All content is managed through `src/content.ts`. To update content:
+
+1. Edit the content object in `content.ts`
+2. Follow the existing structure
+3. Use proper TypeScript types
+4. Test changes in development
+
+## Deployment
+
+### GitHub Pages
+
+```bash
