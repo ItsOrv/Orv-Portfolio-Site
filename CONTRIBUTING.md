@@ -174,3 +174,19 @@ When reporting issues:
 - Be respectful and inclusive
 - Provide constructive feedback
 - Help others learn and grow
+- Follow the project's coding standards
+- Respect different opinions and approaches
+
+## License
+
+By contributing, you agree that your contributions will be licensed under the same license as the project.
+
+## Contact
+
+If you have questions about contributing:
+
+- Open an issue for general questions
+- Contact the maintainer for specific concerns
+- Join discussions in the project's community
+
+Thank you for contributing! 🚀
