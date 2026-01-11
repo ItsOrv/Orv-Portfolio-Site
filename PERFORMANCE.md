@@ -77,3 +77,50 @@ rollupOptions: {
 
 - **Real User Monitoring**: Track actual user performance
 - **Synthetic Monitoring**: Automated performance testing
+- **Core Web Vitals**: Google's performance metrics
+- **Custom Metrics**: Application-specific performance data
+
+### Analytics Integration
+
+```typescript
+// Performance tracking example
+import { trackPerformance } from './utils/analytics'
+
+// Track page load time
+const pageLoadTime = performance.now()
+trackPerformance({
+  name: 'page_load',
+  value: pageLoadTime,
+  delta: pageLoadTime,
+  id: 'page_load',
+  navigationType: 'navigate',
+})
+```
+
+## Optimization Guidelines
+
+### 1. Component Optimization
+
+- Use React.memo() for expensive components
+- Implement useMemo() for expensive calculations
+- Use useCallback() for event handlers
+- Avoid unnecessary re-renders
+
+```typescript
+// Example: Optimized component
+const ExpensiveComponent = React.memo(({ data }) => {
+  const processedData = useMemo(() => {
+    return expensiveCalculation(data)
+  }, [data])
+
+  const handleClick = useCallback(() => {
+    // Handle click
+  }, [])
+
+  return <div onClick={handleClick}>{processedData}</div>
+})
+```
+
+### 2. Bundle Size Optimization
+
+- Import only needed functions from libraries
