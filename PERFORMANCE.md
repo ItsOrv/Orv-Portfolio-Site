@@ -124,3 +124,50 @@ const ExpensiveComponent = React.memo(({ data }) => {
 ### 2. Bundle Size Optimization
 
 - Import only needed functions from libraries
+- Use dynamic imports for heavy features
+- Remove unused dependencies
+- Monitor bundle size regularly
+
+```typescript
+// Good: Import only what you need
+import { motion } from 'framer-motion'
+
+// Bad: Import entire library
+import * as FramerMotion from 'framer-motion'
+```
+
+### 3. Image Optimization
+
+- Use appropriate image formats (WebP, AVIF)
+- Implement responsive images
+- Add proper alt text for accessibility
+- Use lazy loading for below-the-fold images
+
+```html
+<!-- Example: Optimized image -->
+<img
+  src="image.webp"
+  alt="Description"
+  loading="lazy"
+  sizes="(max-width: 768px) 100vw, 50vw"
+  srcSet="image-small.webp 400w, image-large.webp 800w"
+/>
+```
+
+### 4. CSS Optimization
+
+- Use CSS custom properties for theming
+- Minimize CSS bundle size
+- Use efficient selectors
+- Implement critical CSS
+
+```css
+/* Example: Optimized CSS */
+:root {
+  --primary-color: #3b82f6;
+  --secondary-color: #6366f1;
+}
+
+.button {
+  background-color: var(--primary-color);
+  transition: background-color 0.2s ease;
