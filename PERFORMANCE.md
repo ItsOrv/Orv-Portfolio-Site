@@ -171,3 +171,51 @@ import * as FramerMotion from 'framer-motion'
 .button {
   background-color: var(--primary-color);
   transition: background-color 0.2s ease;
+}
+```
+
+## Performance Testing
+
+### Tools Used
+
+- **Lighthouse**: Google's performance auditing tool
+- **WebPageTest**: Detailed performance analysis
+- **Chrome DevTools**: Browser-based performance profiling
+- **Bundle Analyzer**: Bundle size analysis
+
+### Testing Process
+
+1. **Baseline Measurement**: Establish current performance metrics
+2. **Optimization Implementation**: Apply performance improvements
+3. **Re-testing**: Verify improvements with same tools
+4. **Monitoring**: Continuous performance monitoring
+
+### Performance Budget
+
+- **JavaScript Bundle**: < 200KB gzipped
+- **CSS Bundle**: < 50KB gzipped
+- **Images**: < 500KB total
+- **Fonts**: < 100KB total
+
+## Future Optimizations
+
+### Planned Improvements
+
+1. **Service Worker**: Offline functionality and caching
+2. **Critical CSS**: Inline critical styles
+3. **Resource Hints**: Preload important resources
+4. **HTTP/3**: Next-generation protocol support
+5. **Edge Computing**: CDN with edge functions
+
+### Advanced Techniques
+
+- **Server-Side Rendering (SSR)**: For better initial load
+- **Static Site Generation (SSG)**: Pre-built pages
+- **Progressive Web App (PWA)**: App-like experience
+- **Micro-frontends**: Modular architecture
+
+## Performance Checklist
+
+### Development
+
+- [ ] Use lazy loading for components
