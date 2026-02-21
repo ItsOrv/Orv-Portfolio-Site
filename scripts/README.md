@@ -50,3 +50,50 @@ npm run update -- -f "Quick update"
 npm run update -- -s
 ```
 
+### Advanced Usage
+```bash
+# Run tests before building and deploying
+npm run update -- -t "Add new contact form"
+
+# Build only (useful for testing)
+npm run update -- -b
+
+# Force deployment (skip confirmations)
+npm run update -- -f "Emergency fix"
+```
+
+## Script Options
+
+| Option | Description |
+|--------|-------------|
+| `-h, --help` | Show help message |
+| `-t, --test` | Run tests before building |
+| `-b, --build` | Only build, don't deploy |
+| `-f, --force` | Force deployment without confirmation |
+| `-s, --status` | Show deployment status |
+
+## How It Works
+
+1. **Validation**: Checks if you're in a git repository
+2. **Changes Check**: Verifies for uncommitted changes
+3. **Testing** (optional): Runs tests if `-t` flag is used
+4. **Building**: Compiles the project for production
+5. **Confirmation**: Asks for confirmation before deploying
+6. **Commit & Push**: Commits changes and pushes to GitHub
+7. **Deployment**: GitHub Actions automatically deploys to Pages
+
+## Prerequisites
+
+- Node.js 18+ installed
+- Git repository initialized
+- GitHub repository with Actions enabled
+- Proper GitHub Pages configuration
+
+## GitHub Actions Workflow
+
+The deployment is handled by GitHub Actions (`.github/workflows/deploy.yml`):
+
+- **Trigger**: Push to `main` or `master` branch
+- **Build**: Installs dependencies and builds the project
+- **Deploy**: Automatically deploys to GitHub Pages
+- **Status**: Available at `https://github.com/ItsOrv/Orv-Site/actions`
