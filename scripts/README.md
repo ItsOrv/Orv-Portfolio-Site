@@ -97,3 +97,51 @@ The deployment is handled by GitHub Actions (`.github/workflows/deploy.yml`):
 - **Build**: Installs dependencies and builds the project
 - **Deploy**: Automatically deploys to GitHub Pages
 - **Status**: Available at `https://github.com/ItsOrv/Orv-Site/actions`
+
+## Troubleshooting
+
+### Common Issues
+
+1. **"Not in a git repository"**
+   - Make sure you're in the project root directory
+   - Initialize git if needed: `git init`
+
+2. **"Tests failed"**
+   - Fix failing tests before deploying
+   - Use `-f` flag to skip tests (not recommended)
+
+3. **"Build failed"**
+   - Check for TypeScript errors
+   - Ensure all dependencies are installed: `npm install`
+
+4. **"Failed to push to GitHub"**
+   - Check your GitHub authentication
+   - Ensure you have push permissions to the repository
+
+### Getting Help
+
+- Check the GitHub Actions logs: `https://github.com/ItsOrv/Orv-Site/actions`
+- Review the build output for specific error messages
+- Ensure all environment variables are properly set
+
+## Security Notes
+
+- Never commit sensitive information (API keys, passwords)
+- Use environment variables for configuration
+- Review changes before deploying with `-f` flag
+
+## Best Practices
+
+1. **Always test locally** before deploying
+2. **Use descriptive commit messages**
+3. **Review changes** in GitHub before merging
+4. **Monitor deployment status** in GitHub Actions
+5. **Keep dependencies updated**
+
+## File Structure
+
+```
+scripts/
+├── README.md              # This file
+├── update-site.js         # Node.js script (cross-platform)
+├── update-site.sh         # Linux/macOS shell script
