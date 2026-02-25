@@ -75,3 +75,51 @@ goto :eof
 
 REM Commit and push changes
 :commit_and_push
+set "commit_message=%~1"
+call :print_status "Committing changes..."
+git add .
+
+git diff --staged --quiet
+if not errorlevel 1 (
+    call :print_warning "No changes to commit."
+    goto :eof
+)
+
+git commit -m "%commit_message%"
+
+call :print_status "Pushing to GitHub..."
+git push origin main
+if errorlevel 1 (
+    call :print_error "Failed to push to GitHub!"
+    exit /b 1
+)
+call :print_success "Changes pushed to GitHub successfully!"
+goto :eof
+
+REM Show deployment status
+:show_deployment_status
+call :print_status "Checking deployment status..."
+echo You can check the deployment status at:
+echo https://github.com/ItsOrv/Orv-Site/actions
+echo.
+echo Your site will be available at:
+echo https://itsorv.github.io/Orv-Site/
+goto :eof
+
+REM Show help
+:show_help
+echo Orv Portfolio Site Update Script
+echo.
+echo Usage: %~nx0 [OPTIONS] [COMMIT_MESSAGE]
+echo.
+echo Options:
+echo   -h, --help     Show this help message
+echo   -t, --test     Run tests before building
+echo   -b, --build    Only build, don't deploy
+echo   -f, --force    Force deployment without confirmation
+echo   -s, --status   Show deployment status
+echo.
+echo Examples:
+echo   %~nx0 "Update portfolio with new projects"
+echo   %~nx0 -t "Add new skills section"
+echo   %~nx0 -b  # Only build, don't deploy
