@@ -123,3 +123,50 @@ echo Examples:
 echo   %~nx0 "Update portfolio with new projects"
 echo   %~nx0 -t "Add new skills section"
 echo   %~nx0 -b  # Only build, don't deploy
+echo   %~nx0 -s  # Show deployment status
+goto :eof
+
+REM Main function
+:main
+set "run_tests_flag=false"
+set "build_only=false"
+set "force_deploy=false"
+set "show_status=false"
+set "commit_message="
+
+REM Parse command line arguments
+:parse_args
+if "%~1"=="" goto :args_done
+if "%~1"=="-h" goto :help
+if "%~1"=="--help" goto :help
+if "%~1"=="-t" (
+    set "run_tests_flag=true"
+    shift
+    goto :parse_args
+)
+if "%~1"=="--test" (
+    set "run_tests_flag=true"
+    shift
+    goto :parse_args
+)
+if "%~1"=="-b" (
+    set "build_only=true"
+    shift
+    goto :parse_args
+)
+if "%~1"=="--build" (
+    set "build_only=true"
+    shift
+    goto :parse_args
+)
+if "%~1"=="-f" (
+    set "force_deploy=true"
+    shift
+    goto :parse_args
+)
+if "%~1"=="--force" (
+    set "force_deploy=true"
+    shift
+    goto :parse_args
+)
+if "%~1"=="-s" (
