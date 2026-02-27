@@ -170,3 +170,50 @@ if "%~1"=="--force" (
     goto :parse_args
 )
 if "%~1"=="-s" (
+    set "show_status=true"
+    shift
+    goto :parse_args
+)
+if "%~1"=="--status" (
+    set "show_status=true"
+    shift
+    goto :parse_args
+)
+if "%~1"=="--" (
+    shift
+    goto :parse_args
+)
+if "!commit_message!"=="" (
+    set "commit_message=%~1"
+) else (
+    set "commit_message=!commit_message! %~1"
+)
+shift
+goto :parse_args
+
+:args_done
+
+REM Show help
+if "%~1"=="-h" goto :help
+if "%~1"=="--help" goto :help
+
+REM Show status and exit
+if "%show_status%"=="true" (
+    call :show_deployment_status
+    exit /b 0
+)
+
+REM Check if we're in a git repository
+call :check_git_repo
+if errorlevel 1 exit /b 1
+
+REM Check for uncommitted changes (unless force flag is used)
+if "%force_deploy%"=="false" (
+    call :check_uncommitted_changes
+    if errorlevel 1 exit /b 1
+)
+
+REM Run tests if requested
+if "%run_tests_flag%"=="true" (
+    call :run_tests
+    if errorlevel 1 exit /b 1
