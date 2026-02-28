@@ -217,3 +217,51 @@ REM Run tests if requested
 if "%run_tests_flag%"=="true" (
     call :run_tests
     if errorlevel 1 exit /b 1
+)
+
+REM Build the project
+call :build_project
+if errorlevel 1 exit /b 1
+
+REM If build-only flag is set, exit here
+if "%build_only%"=="true" (
+    call :print_success "Build completed. Use without -b flag to deploy."
+    exit /b 0
+)
+
+REM Get commit message if not provided
+if "%commit_message%"=="" (
+    set /p "commit_message=Enter commit message: "
+    if "!commit_message!"=="" (
+        for /f "tokens=1-3 delims=/ " %%a in ('date /t') do set "date=%%c-%%a-%%b"
+        for /f "tokens=1-2 delims=: " %%a in ('time /t') do set "time=%%a:%%b"
+        set "commit_message=Update portfolio site - !date! !time!"
+    )
+)
+
+REM Confirm deployment
+if "%force_deploy%"=="false" (
+    echo.
+    call :print_warning "This will deploy your changes to https://itsorv.github.io/Orv-Site/"
+    set /p "confirm=Are you sure you want to continue? (y/N): "
+    if /i not "!confirm!"=="y" (
+        call :print_status "Deployment cancelled."
+        exit /b 0
+    )
+)
+
+REM Commit and push changes
+call :commit_and_push "%commit_message%"
+if errorlevel 1 exit /b 1
+
+REM Show deployment status
+call :show_deployment_status
+
+call :print_success "Deployment process completed!"
+call :print_status "GitHub Actions will automatically deploy your site."
+call :print_status "It may take a few minutes for the changes to be live."
+
+exit /b 0
+
+:help
+call :show_help
