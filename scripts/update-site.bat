@@ -265,3 +265,4 @@ exit /b 0
 
 :help
 call :show_help
+exit /b 0
