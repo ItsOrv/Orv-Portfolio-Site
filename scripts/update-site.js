@@ -44,3 +44,50 @@ function parseArgs() {
     buildOnly: false,
     force: false,
     status: false,
+    commitMessage: ''
+  };
+
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    switch (arg) {
+      case '-h':
+      case '--help':
+        options.help = true;
+        break;
+      case '-t':
+      case '--test':
+        options.test = true;
+        break;
+      case '-b':
+      case '--build':
+        options.buildOnly = true;
+        break;
+      case '-f':
+      case '--force':
+        options.force = true;
+        break;
+      case '-s':
+      case '--status':
+        options.status = true;
+        break;
+      default:
+        if (!arg.startsWith('-') && !options.commitMessage) {
+          options.commitMessage = arg;
+        }
+        break;
+    }
+  }
+
+  return options;
+}
+
+// Show help information
+function showHelp() {
+  console.log(`${colors.bold}Orv Portfolio Site Update Script${colors.reset}`);
+  console.log('');
+  console.log('Usage: npm run update [OPTIONS] [COMMIT_MESSAGE]');
+  console.log('');
+  console.log('Options:');
+  console.log('  -h, --help     Show this help message');
+  console.log('  -t, --test     Run tests before building');
+  console.log('  -b, --build    Only build, don\'t deploy');
