@@ -91,3 +91,51 @@ function showHelp() {
   console.log('  -h, --help     Show this help message');
   console.log('  -t, --test     Run tests before building');
   console.log('  -b, --build    Only build, don\'t deploy');
+  console.log('  -f, --force    Force deployment without confirmation');
+  console.log('  -s, --status   Show deployment status');
+  console.log('');
+  console.log('Examples:');
+  console.log('  npm run update "Update portfolio with new projects"');
+  console.log('  npm run update -- -t "Add new skills section"');
+  console.log('  npm run update -- -b  # Only build, don\'t deploy');
+  console.log('  npm run update -- -s  # Show deployment status');
+}
+
+// Check if we're in a git repository
+function checkGitRepo() {
+  try {
+    execSync('git rev-parse --git-dir', { stdio: 'pipe' });
+    return true;
+  } catch (error) {
+    log.error('Not in a git repository!');
+    return false;
+  }
+}
+
+// Check for uncommitted changes
+function checkUncommittedChanges() {
+  try {
+    const changes = execSync('git diff --name-only', { encoding: 'utf8' });
+    if (changes.trim()) {
+      log.warning('You have uncommitted changes. Please commit them first.');
+      console.log('Uncommitted files:');
+      console.log(changes);
+      return false;
+    }
+    return true;
+  } catch (error) {
+    log.error('Failed to check git status');
+    return false;
+  }
+}
+
+// Run tests
+function runTests() {
+  log.info('Running tests...');
+  try {
+    execSync('npm run test:run', { stdio: 'inherit' });
+    log.success('All tests passed!');
+    return true;
+  } catch (error) {
+    log.error('Tests failed! Please fix the issues before deploying.');
+    return false;
