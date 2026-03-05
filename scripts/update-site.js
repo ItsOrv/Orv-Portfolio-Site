@@ -139,3 +139,50 @@ function runTests() {
   } catch (error) {
     log.error('Tests failed! Please fix the issues before deploying.');
     return false;
+  }
+}
+
+// Build the project
+function buildProject() {
+  log.info('Building the project...');
+  try {
+    execSync('npm run build', { stdio: 'inherit' });
+    log.success('Build completed successfully!');
+    return true;
+  } catch (error) {
+    log.error('Build failed! Please fix the issues before deploying.');
+    return false;
+  }
+}
+
+// Commit and push changes
+function commitAndPush(commitMessage) {
+  log.info('Committing changes...');
+  try {
+    execSync('git add .', { stdio: 'pipe' });
+    
+    // Check if there are staged changes
+    const stagedChanges = execSync('git diff --staged --name-only', { encoding: 'utf8' });
+    if (!stagedChanges.trim()) {
+      log.warning('No changes to commit.');
+      return true;
+    }
+    
+    execSync(`git commit -m "${commitMessage}"`, { stdio: 'pipe' });
+    
+    log.info('Pushing to GitHub...');
+    execSync('git push origin main', { stdio: 'inherit' });
+    log.success('Changes pushed to GitHub successfully!');
+    return true;
+  } catch (error) {
+    log.error('Failed to commit and push changes');
+    return false;
+  }
+}
+
+// Show deployment status
+function showDeploymentStatus() {
+  log.status('Checking deployment status...');
+  console.log('You can check the deployment status at:');
+  console.log(`${colors.cyan}https://github.com/ItsOrv/Orv-Site/actions${colors.reset}`);
+  console.log('');
