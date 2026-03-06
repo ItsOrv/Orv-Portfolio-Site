@@ -186,3 +186,50 @@ function showDeploymentStatus() {
   console.log('You can check the deployment status at:');
   console.log(`${colors.cyan}https://github.com/ItsOrv/Orv-Site/actions${colors.reset}`);
   console.log('');
+  console.log('Your site will be available at:');
+  console.log(`${colors.cyan}https://itsorv.github.io/Orv-Site/${colors.reset}`);
+}
+
+// Get user input
+function getUserInput(question) {
+  return new Promise((resolve) => {
+    process.stdout.write(question);
+    process.stdin.once('data', (data) => {
+      resolve(data.toString().trim());
+    });
+  });
+}
+
+// Main function
+async function main() {
+  const options = parseArgs();
+  
+  // Show help
+  if (options.help) {
+    showHelp();
+    process.exit(0);
+  }
+  
+  // Show status and exit
+  if (options.status) {
+    showDeploymentStatus();
+    process.exit(0);
+  }
+  
+  // Check if we're in a git repository
+  if (!checkGitRepo()) {
+    process.exit(1);
+  }
+  
+  // Check for uncommitted changes (unless force flag is used)
+  if (!options.force) {
+    if (!checkUncommittedChanges()) {
+      const continueAnyway = await getUserInput('Do you want to continue anyway? (y/N): ');
+      if (continueAnyway.toLowerCase() !== 'y') {
+        process.exit(1);
+      }
+    }
+  }
+  
+  // Run tests if requested
+  if (options.test) {
