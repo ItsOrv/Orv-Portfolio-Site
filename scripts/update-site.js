@@ -233,3 +233,51 @@ async function main() {
   
   // Run tests if requested
   if (options.test) {
+    if (!runTests()) {
+      process.exit(1);
+    }
+  }
+  
+  // Build the project
+  if (!buildProject()) {
+    process.exit(1);
+  }
+  
+  // If build-only flag is set, exit here
+  if (options.buildOnly) {
+    log.success('Build completed. Use without -b flag to deploy.');
+    process.exit(0);
+  }
+  
+  // Get commit message if not provided
+  if (!options.commitMessage) {
+    options.commitMessage = await getUserInput('Enter commit message: ');
+    if (!options.commitMessage) {
+      options.commitMessage = `Update portfolio site - ${new Date().toISOString().slice(0, 19).replace('T', ' ')}`;
+    }
+  }
+  
+  // Confirm deployment
+  if (!options.force) {
+    console.log('');
+    log.warning('This will deploy your changes to https://itsorv.github.io/Orv-Site/');
+    const confirm = await getUserInput('Are you sure you want to continue? (y/N): ');
+    if (confirm.toLowerCase() !== 'y') {
+      log.info('Deployment cancelled.');
+      process.exit(0);
+    }
+  }
+  
+  // Commit and push changes
+  if (!commitAndPush(options.commitMessage)) {
+    process.exit(1);
+  }
+  
+  // Show deployment status
+  showDeploymentStatus();
+  
+  log.success('Deployment process completed!');
+  log.info('GitHub Actions will automatically deploy your site.');
+  log.info('It may take a few minutes for the changes to be live.');
+}
+
