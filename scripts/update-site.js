@@ -281,3 +281,15 @@ async function main() {
   log.info('It may take a few minutes for the changes to be live.');
 }
 
+// Handle process termination
+process.on('SIGINT', () => {
+  console.log('\n');
+  log.warning('Process interrupted by user');
+  process.exit(0);
+});
+
+// Run main function
+main().catch((error) => {
+  log.error(`Unexpected error: ${error.message}`);
+  process.exit(1);
+});
