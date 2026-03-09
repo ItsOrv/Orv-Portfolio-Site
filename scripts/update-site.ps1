@@ -33,3 +33,50 @@ function Write-Success {
 function Write-Warning {
     param([string]$Message)
     Write-Host "[WARNING] $Message" -ForegroundColor $Colors.Yellow
+}
+
+function Write-Error {
+    param([string]$Message)
+    Write-Host "[ERROR] $Message" -ForegroundColor $Colors.Red
+}
+
+# Function to show help
+function Show-Help {
+    Write-Host "Orv Portfolio Site Update Script" -ForegroundColor $Colors.White
+    Write-Host ""
+    Write-Host "Usage: .\update-site.ps1 [OPTIONS] [COMMIT_MESSAGE]" -ForegroundColor $Colors.White
+    Write-Host ""
+    Write-Host "Options:" -ForegroundColor $Colors.White
+    Write-Host "  -Help          Show this help message" -ForegroundColor $Colors.White
+    Write-Host "  -Test          Run tests before building" -ForegroundColor $Colors.White
+    Write-Host "  -BuildOnly     Only build, don't deploy" -ForegroundColor $Colors.White
+    Write-Host "  -Force         Force deployment without confirmation" -ForegroundColor $Colors.White
+    Write-Host "  -Status        Show deployment status" -ForegroundColor $Colors.White
+    Write-Host ""
+    Write-Host "Examples:" -ForegroundColor $Colors.White
+    Write-Host '  .\update-site.ps1 "Update portfolio with new projects"' -ForegroundColor $Colors.White
+    Write-Host '  .\update-site.ps1 -Test "Add new skills section"' -ForegroundColor $Colors.White
+    Write-Host "  .\update-site.ps1 -BuildOnly  # Only build, don't deploy" -ForegroundColor $Colors.White
+    Write-Host "  .\update-site.ps1 -Status  # Show deployment status" -ForegroundColor $Colors.White
+}
+
+# Function to check if we're in a git repository
+function Test-GitRepository {
+    try {
+        git rev-parse --git-dir | Out-Null
+        return $true
+    }
+    catch {
+        Write-Error "Not in a git repository!"
+        return $false
+    }
+}
+
+# Function to check for uncommitted changes
+function Test-UncommittedChanges {
+    try {
+        $changes = git diff --name-only
+        if ($changes) {
+            Write-Warning "You have uncommitted changes. Please commit them first."
+            Write-Host "Uncommitted files:" -ForegroundColor $Colors.Yellow
+            Write-Host $changes -ForegroundColor $Colors.Yellow
