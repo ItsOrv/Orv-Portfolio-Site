@@ -80,3 +80,51 @@ function Test-UncommittedChanges {
             Write-Warning "You have uncommitted changes. Please commit them first."
             Write-Host "Uncommitted files:" -ForegroundColor $Colors.Yellow
             Write-Host $changes -ForegroundColor $Colors.Yellow
+            
+            if (-not $Force) {
+                $continue = Read-Host "Do you want to continue anyway? (y/N)"
+                if ($continue -notmatch "^[Yy]$") {
+                    return $false
+                }
+            }
+        }
+        return $true
+    }
+    catch {
+        Write-Error "Failed to check git status"
+        return $false
+    }
+}
+
+# Function to run tests
+function Invoke-Tests {
+    Write-Status "Running tests..."
+    try {
+        npm run test:run
+        if ($LASTEXITCODE -eq 0) {
+            Write-Success "All tests passed!"
+            return $true
+        } else {
+            Write-Error "Tests failed! Please fix the issues before deploying."
+            return $false
+        }
+    }
+    catch {
+        Write-Error "Failed to run tests"
+        return $false
+    }
+}
+
+# Function to build the project
+function Invoke-Build {
+    Write-Status "Building the project..."
+    try {
+        npm run build
+        if ($LASTEXITCODE -eq 0) {
+            Write-Success "Build completed successfully!"
+            return $true
+        } else {
+            Write-Error "Build failed! Please fix the issues before deploying."
+            return $false
+        }
+    }
