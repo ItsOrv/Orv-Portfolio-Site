@@ -128,3 +128,50 @@ function Invoke-Build {
             return $false
         }
     }
+    catch {
+        Write-Error "Failed to build project"
+        return $false
+    }
+}
+
+# Function to commit and push changes
+function Invoke-CommitAndPush {
+    param([string]$Message)
+    
+    Write-Status "Committing changes..."
+    try {
+        git add .
+        
+        $stagedChanges = git diff --staged --name-only
+        if (-not $stagedChanges) {
+            Write-Warning "No changes to commit."
+            return $true
+        }
+        
+        git commit -m $Message
+        
+        Write-Status "Pushing to GitHub..."
+        git push origin main
+        if ($LASTEXITCODE -eq 0) {
+            Write-Success "Changes pushed to GitHub successfully!"
+            return $true
+        } else {
+            Write-Error "Failed to push to GitHub!"
+            return $false
+        }
+    }
+    catch {
+        Write-Error "Failed to commit and push changes"
+        return $false
+    }
+}
+
+# Function to show deployment status
+function Show-DeploymentStatus {
+    Write-Status "Checking deployment status..."
+    Write-Host "You can check the deployment status at:" -ForegroundColor $Colors.White
+    Write-Host "https://github.com/ItsOrv/Orv-Site/actions" -ForegroundColor $Colors.Blue
+    Write-Host ""
+    Write-Host "Your site will be available at:" -ForegroundColor $Colors.White
+    Write-Host "https://itsorv.github.io/Orv-Site/" -ForegroundColor $Colors.Blue
+}
