@@ -175,3 +175,50 @@ function Show-DeploymentStatus {
     Write-Host "Your site will be available at:" -ForegroundColor $Colors.White
     Write-Host "https://itsorv.github.io/Orv-Site/" -ForegroundColor $Colors.Blue
 }
+
+# Main execution
+if ($Help) {
+    Show-Help
+    exit 0
+}
+
+# Show status and exit
+if ($Status) {
+    Show-DeploymentStatus
+    exit 0
+}
+
+# Check if we're in a git repository
+if (-not (Test-GitRepository)) {
+    exit 1
+}
+
+# Check for uncommitted changes (unless force flag is used)
+if (-not $Force) {
+    if (-not (Test-UncommittedChanges)) {
+        exit 1
+    }
+}
+
+# Run tests if requested
+if ($Test) {
+    if (-not (Invoke-Tests)) {
+        exit 1
+    }
+}
+
+# Build the project
+if (-not (Invoke-Build)) {
+    exit 1
+}
+
+# If build-only flag is set, exit here
+if ($BuildOnly) {
+    Write-Success "Build completed. Use without -BuildOnly flag to deploy."
+    exit 0
+}
+
+# Get commit message if not provided
+if (-not $CommitMessage) {
+    $CommitMessage = Read-Host "Enter commit message"
+    if (-not $CommitMessage) {
