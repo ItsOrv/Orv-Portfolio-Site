@@ -222,3 +222,29 @@ if ($BuildOnly) {
 if (-not $CommitMessage) {
     $CommitMessage = Read-Host "Enter commit message"
     if (-not $CommitMessage) {
+        $CommitMessage = "Update portfolio site - $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
+    }
+}
+
+# Confirm deployment
+if (-not $Force) {
+    Write-Host ""
+    Write-Warning "This will deploy your changes to https://itsorv.github.io/Orv-Site/"
+    $confirm = Read-Host "Are you sure you want to continue? (y/N)"
+    if ($confirm -notmatch "^[Yy]$") {
+        Write-Status "Deployment cancelled."
+        exit 0
+    }
+}
+
+# Commit and push changes
+if (-not (Invoke-CommitAndPush -Message $CommitMessage)) {
+    exit 1
+}
+
+# Show deployment status
+Show-DeploymentStatus
+
+Write-Success "Deployment process completed!"
+Write-Status "GitHub Actions will automatically deploy your site."
+Write-Status "It may take a few minutes for the changes to be live."
