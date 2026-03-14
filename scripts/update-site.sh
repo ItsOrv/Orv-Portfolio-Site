@@ -20,3 +20,50 @@ print_status() {
 print_success() {
     echo -e "${GREEN}[SUCCESS]${NC} $1"
 }
+
+print_warning() {
+    echo -e "${YELLOW}[WARNING]${NC} $1"
+}
+
+print_error() {
+    echo -e "${RED}[ERROR]${NC} $1"
+}
+
+# Function to check if we're in a git repository
+check_git_repo() {
+    if ! git rev-parse --git-dir > /dev/null 2>&1; then
+        print_error "Not in a git repository!"
+        exit 1
+    fi
+}
+
+# Function to check if there are uncommitted changes
+check_uncommitted_changes() {
+    if ! git diff-index --quiet HEAD --; then
+        print_warning "You have uncommitted changes. Please commit them first."
+        echo "Uncommitted files:"
+        git diff --name-only
+        read -p "Do you want to continue anyway? (y/N): " -n 1 -r
+        echo
+        if [[ ! $REPLY =~ ^[Yy]$ ]]; then
+            exit 1
+        fi
+    fi
+}
+
+# Function to run tests
+run_tests() {
+    print_status "Running tests..."
+    if npm run test:run; then
+        print_success "All tests passed!"
+    else
+        print_error "Tests failed! Please fix the issues before deploying."
+        exit 1
+    fi
+}
+
+# Function to build the project
+build_project() {
+    print_status "Building the project..."
+    if npm run build; then
+        print_success "Build completed successfully!"
