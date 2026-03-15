@@ -67,3 +67,50 @@ build_project() {
     print_status "Building the project..."
     if npm run build; then
         print_success "Build completed successfully!"
+    else
+        print_error "Build failed! Please fix the issues before deploying."
+        exit 1
+    fi
+}
+
+# Function to commit and push changes
+commit_and_push() {
+    local commit_message="$1"
+    
+    print_status "Committing changes..."
+    git add .
+    
+    if git diff --staged --quiet; then
+        print_warning "No changes to commit."
+        return 0
+    fi
+    
+    git commit -m "$commit_message"
+    
+    print_status "Pushing to GitHub..."
+    if git push origin main; then
+        print_success "Changes pushed to GitHub successfully!"
+    else
+        print_error "Failed to push to GitHub!"
+        exit 1
+    fi
+}
+
+# Function to show deployment status
+show_deployment_status() {
+    print_status "Checking deployment status..."
+    echo "You can check the deployment status at:"
+    echo "https://github.com/ItsOrv/Orv-Site/actions"
+    echo ""
+    echo "Your site will be available at:"
+    echo "https://itsorv.github.io/Orv-Site/"
+}
+
+# Function to show help
+show_help() {
+    echo "Orv Portfolio Site Update Script"
+    echo ""
+    echo "Usage: $0 [OPTIONS] [COMMIT_MESSAGE]"
+    echo ""
+    echo "Options:"
+    echo "  -h, --help     Show this help message"
