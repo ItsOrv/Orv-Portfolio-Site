@@ -114,3 +114,51 @@ show_help() {
     echo ""
     echo "Options:"
     echo "  -h, --help     Show this help message"
+    echo "  -t, --test     Run tests before building"
+    echo "  -b, --build    Only build, don't deploy"
+    echo "  -f, --force    Force deployment without confirmation"
+    echo "  -s, --status   Show deployment status"
+    echo ""
+    echo "Examples:"
+    echo "  $0 \"Update portfolio with new projects\""
+    echo "  $0 -t \"Add new skills section\""
+    echo "  $0 -b  # Only build, don't deploy"
+    echo "  $0 -s  # Show deployment status"
+}
+
+# Main function
+main() {
+    local run_tests_flag=false
+    local build_only=false
+    local force_deploy=false
+    local show_status=false
+    local commit_message=""
+    
+    # Parse command line arguments
+    while [[ $# -gt 0 ]]; do
+        case $1 in
+            -h|--help)
+                show_help
+                exit 0
+                ;;
+            -t|--test)
+                run_tests_flag=true
+                shift
+                ;;
+            -b|--build)
+                build_only=true
+                shift
+                ;;
+            -f|--force)
+                force_deploy=true
+                shift
+                ;;
+            -s|--status)
+                show_status=true
+                shift
+                ;;
+            -*)
+                print_error "Unknown option: $1"
+                show_help
+                exit 1
+                ;;
