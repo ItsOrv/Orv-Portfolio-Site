@@ -162,3 +162,50 @@ main() {
                 show_help
                 exit 1
                 ;;
+            *)
+                commit_message="$1"
+                shift
+                ;;
+        esac
+    done
+    
+    # Show status and exit
+    if [ "$show_status" = true ]; then
+        show_deployment_status
+        exit 0
+    fi
+    
+    # Check if we're in a git repository
+    check_git_repo
+    
+    # Check for uncommitted changes (unless force flag is used)
+    if [ "$force_deploy" = false ]; then
+        check_uncommitted_changes
+    fi
+    
+    # Run tests if requested
+    if [ "$run_tests_flag" = true ]; then
+        run_tests
+    fi
+    
+    # Build the project
+    build_project
+    
+    # If build-only flag is set, exit here
+    if [ "$build_only" = true ]; then
+        print_success "Build completed. Use without -b flag to deploy."
+        exit 0
+    fi
+    
+    # Get commit message if not provided
+    if [ -z "$commit_message" ]; then
+        read -p "Enter commit message: " commit_message
+        if [ -z "$commit_message" ]; then
+            commit_message="Update portfolio site - $(date '+%Y-%m-%d %H:%M:%S')"
+        fi
+    fi
+    
+    # Confirm deployment
+    if [ "$force_deploy" = false ]; then
+        echo ""
+        print_warning "This will deploy your changes to https://itsorv.github.io/Orv-Site/"
