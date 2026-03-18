@@ -209,3 +209,24 @@ main() {
     if [ "$force_deploy" = false ]; then
         echo ""
         print_warning "This will deploy your changes to https://itsorv.github.io/Orv-Site/"
+        read -p "Are you sure you want to continue? (y/N): " -n 1 -r
+        echo
+        if [[ ! $REPLY =~ ^[Yy]$ ]]; then
+            print_status "Deployment cancelled."
+            exit 0
+        fi
+    fi
+    
+    # Commit and push changes
+    commit_and_push "$commit_message"
+    
+    # Show deployment status
+    show_deployment_status
+    
+    print_success "Deployment process completed!"
+    print_status "GitHub Actions will automatically deploy your site."
+    print_status "It may take a few minutes for the changes to be live."
+}
+
+# Run main function with all arguments
+main "$@"

@@ -1,15 +1,18 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, Suspense, lazy } from 'react'
 import Lenis from 'lenis'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { hero, about, skills, projects, contact, footer } from './content'
-// Components
-import AboutSection from './components/AboutSection'
-import SkillsSection from './components/SkillsSection'
-import ProjectsSection from './components/ProjectsSection'
-import ContactSection from './components/ContactSection'
-import BackgroundMusic from './components/BackgroundMusic'
+
+// Lazy load components for better performance
+const AboutSection = lazy(() => import('./components/AboutSection'))
+const SkillsSection = lazy(() => import('./components/SkillsSection'))
+const ProjectsSection = lazy(() => import('./components/ProjectsSection'))
+const ContactSection = lazy(() => import('./components/ContactSection'))
+const BackgroundMusic = lazy(() => import('./components/BackgroundMusic'))
+const ErrorBoundary = lazy(() => import('./components/ErrorBoundary'))
+const MobileMenu = lazy(() => import('./components/MobileMenu'))
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -116,7 +119,9 @@ function App() {
   }, [])
 
   return (
-    <div ref={containerRef} className="relative overflow-hidden">
+    <Suspense fallback={<div className="min-h-screen bg-slate-950 flex items-center justify-center"><div className="premium-card animate-pulse h-64 w-64" /></div>}>
+      <ErrorBoundary>
+        <div ref={containerRef} className="relative overflow-hidden">
       {/* Enhanced Executive Background System */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
         {/* Advanced animated gradient mesh */}
@@ -195,30 +200,39 @@ function App() {
       <motion.header 
         style={{ opacity: headerOpacity }}
         className="nav-executive"
+        role="banner"
+        aria-label="Main navigation"
       >
         <div className="container mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
+              <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" aria-hidden="true" />
               <span className="font-mono text-sm text-slate-400">Orv.dev</span>
             </div>
-            <nav className="hidden md:flex items-center space-x-8">
+            <nav className="hidden md:flex items-center space-x-8" role="navigation" aria-label="Main menu">
               {['About', 'Skills', 'Projects', 'Contact'].map((item) => (
                 <a
                   key={item}
                   href={`#${item.toLowerCase()}`}
-                  className="text-sm font-medium text-slate-400 hover:text-slate-200 transition-colors duration-200"
+                  className="text-sm font-medium text-slate-400 hover:text-slate-200 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-slate-950 rounded"
+                  aria-label={`Navigate to ${item} section`}
                 >
                   {item}
                 </a>
               ))}
             </nav>
+            
+            {/* Mobile Menu */}
+            <Suspense fallback={null}>
+              <MobileMenu />
+            </Suspense>
           </div>
         </div>
       </motion.header>
 
       {/* Executive Progress Indicator */}
-      <div className="fixed top-0 left-0 right-0 h-1 bg-slate-900/50 z-50 backdrop-blur-xl">
+      <div 
+        className="fixed top-0 left-0 right-0 h-1 bg-slate-900/50 z-50 backdrop-blur-xl"
         <motion.div
           className="h-full bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 shadow-glow-blue"
           style={{ width: progressWidth }}
