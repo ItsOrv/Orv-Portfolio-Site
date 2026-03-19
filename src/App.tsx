@@ -233,6 +233,12 @@ function App() {
       {/* Executive Progress Indicator */}
       <div 
         className="fixed top-0 left-0 right-0 h-1 bg-slate-900/50 z-50 backdrop-blur-xl"
+        role="progressbar"
+        aria-label="Page scroll progress"
+        aria-valuenow={0}
+        aria-valuemin={0}
+        aria-valuemax={100}
+      >
         <motion.div
           className="h-full bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 shadow-glow-blue"
           style={{ width: progressWidth }}
@@ -242,7 +248,10 @@ function App() {
       {/* Main Executive Content */}
       <main className="relative z-10">
         {/* Hero Section - Massive ORV Title */}
-        <section className="executive-section min-h-[100dvh] flex items-center justify-center relative">
+        <section 
+          className="executive-section min-h-[100dvh] flex items-center justify-center relative"
+          aria-label="Hero section"
+        >
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-slate-950/20 to-slate-950" />
           <div className="relative z-10 text-center space-y-12 px-6">
             {/* Giant ORV Logo */}
@@ -280,10 +289,18 @@ function App() {
               transition={{ duration: 0.8, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-col sm:flex-row items-center justify-center gap-6"
             >
-              <a href="#projects" className="btn-executive group">
+              <a 
+                href="#projects" 
+                className="btn-executive group"
+                aria-label="View my work and projects"
+              >
                 <span className="relative z-10">{hero.ctaWork}</span>
               </a>
-              <a href="#contact" className="btn-secondary-exec">
+              <a 
+                href="#contact" 
+                className="btn-secondary-exec"
+                aria-label="Get in touch and contact me"
+              >
                 {hero.ctaContact}
               </a>
             </motion.div>
@@ -324,7 +341,9 @@ function App() {
                 ))}
               </div>
             </div>
-            <AboutSection />
+            <Suspense fallback={<div className="premium-card animate-pulse h-64" />}>
+              <AboutSection />
+            </Suspense>
           </div>
         </section>
         {/* Skills Section with Terminal Header */}
@@ -351,7 +370,9 @@ function App() {
                 ))}
               </div>
             </div>
-            <SkillsSection />
+            <Suspense fallback={<div className="premium-card animate-pulse h-64" />}>
+              <SkillsSection />
+            </Suspense>
           </div>
         </section>
         {/* Projects Section with Terminal Header */}
@@ -377,7 +398,9 @@ function App() {
                 ))}
               </div>
             </div>
-            <ProjectsSection />
+            <Suspense fallback={<div className="premium-card animate-pulse h-64" />}>
+              <ProjectsSection />
+            </Suspense>
           </div>
         </section>
         {/* Contact Section with Terminal Header */}
@@ -404,7 +427,9 @@ function App() {
                 ))}
               </div>
             </div>
-            <ContactSection />
+            <Suspense fallback={<div className="premium-card animate-pulse h-64" />}>
+              <ContactSection />
+            </Suspense>
           </div>
         </section>
         {/* Extended Footer Section - Full Height */}
@@ -430,8 +455,12 @@ function App() {
       </main>
 
       {/* Executive Utilities */}
-      <BackgroundMusic />
-    </div>
+      <Suspense fallback={null}>
+        <BackgroundMusic />
+      </Suspense>
+        </div>
+      </ErrorBoundary>
+    </Suspense>
   )
 }
 
