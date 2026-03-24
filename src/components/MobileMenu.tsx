@@ -105,3 +105,46 @@ const MobileMenu = () => {
               </div>
 
               {/* Menu Items */}
+              <nav className="space-y-2" role="navigation" aria-label="Mobile menu">
+                {menuItems.map((item, index) => (
+                  <motion.a
+                    key={item.name}
+                    href={item.href}
+                    onClick={handleLinkClick}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.1 }}
+                    className="block px-4 py-3 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/50 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-slate-900"
+                    aria-label={`Navigate to ${item.name} section`}
+                  >
+                    <span className="text-lg font-medium">{item.name}</span>
+                  </motion.a>
+                ))}
+              </nav>
+
+              {/* Menu Footer */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
+                className="absolute bottom-6 left-6 right-6"
+              >
+                <div className="text-center">
+                  <div className="flex items-center justify-center gap-2 mb-2">
+                    <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
+                    <span className="text-xs text-slate-500 font-mono">Available for work</span>
+                  </div>
+                  <p className="text-xs text-slate-600">
+                    Let's build something amazing together
+                  </p>
+                </div>
+              </motion.div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
+export default MobileMenu
