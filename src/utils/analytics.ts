@@ -157,3 +157,51 @@ class Analytics {
           timestamp: Date.now(),
           userAgent: navigator.userAgent,
           url: window.location.href,
+        }),
+      })
+    } catch (error) {
+      console.warn('Failed to send analytics data:', error)
+    }
+  }
+}
+
+// Performance monitoring
+class PerformanceMonitor {
+  private observer: PerformanceObserver | null = null
+  private analytics: Analytics
+
+  constructor(analytics: Analytics) {
+    this.analytics = analytics
+    this.init()
+  }
+
+  private init(): void {
+    if (typeof window === 'undefined' || !('PerformanceObserver' in window)) {
+      return
+    }
+
+    try {
+      this.observer = new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          this.handlePerformanceEntry(entry)
+        }
+      })
+
+      // Observe different types of performance entries
+      this.observer.observe({ entryTypes: ['navigation', 'paint', 'largest-contentful-paint', 'first-input'] })
+    } catch (error) {
+      console.warn('Performance monitoring initialization failed:', error)
+    }
+  }
+
+  private handlePerformanceEntry(entry: PerformanceEntry): void {
+    const metric: PerformanceMetric = {
+      name: entry.name,
+      value: entry.startTime,
+      delta: entry.startTime,
+      id: entry.name,
+      navigationType: 'navigate',
+    }
+
+    this.analytics.trackPerformance(metric)
+  }
