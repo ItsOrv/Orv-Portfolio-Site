@@ -205,3 +205,50 @@ class PerformanceMonitor {
 
     this.analytics.trackPerformance(metric)
   }
+
+  // Track Core Web Vitals
+  trackWebVitals(): void {
+    if (typeof window === 'undefined') return
+
+    // Largest Contentful Paint (LCP)
+    new PerformanceObserver((entryList) => {
+      const entries = entryList.getEntries()
+      const lastEntry = entries[entries.length - 1]
+      this.analytics.trackPerformance({
+        name: 'LCP',
+        value: lastEntry.startTime,
+        delta: lastEntry.startTime,
+        id: 'lcp',
+        navigationType: 'navigate',
+      })
+    }).observe({ entryTypes: ['largest-contentful-paint'] })
+
+    // First Input Delay (FID)
+    new PerformanceObserver((entryList) => {
+      for (const entry of entryList.getEntries()) {
+        const fidEntry = entry as any
+        this.analytics.trackPerformance({
+          name: 'FID',
+          value: fidEntry.processingStart - fidEntry.startTime,
+          delta: fidEntry.processingStart - fidEntry.startTime,
+          id: 'fid',
+          navigationType: 'navigate',
+        })
+      }
+    }).observe({ entryTypes: ['first-input'] })
+
+    // Cumulative Layout Shift (CLS)
+    let clsValue = 0
+    new PerformanceObserver((entryList) => {
+      for (const entry of entryList.getEntries()) {
+        if (!(entry as any).hadRecentInput) {
+          clsValue += (entry as any).value
+        }
+      }
+      this.analytics.trackPerformance({
+        name: 'CLS',
+        value: clsValue,
+        delta: clsValue,
+        id: 'cls',
+        navigationType: 'navigate',
+      })
