@@ -65,3 +65,50 @@ export interface ContactContent extends SectionContent {
 
 export interface FooterContent {
   status: string
+  copyright: string
+  tech: string
+  eof: string
+}
+
+export interface Profile {
+  name: string
+  title: string
+  shortBio: string
+  about: {
+    background: string
+    focus: string
+  }
+  contact: {
+    email: string
+    linkedin: string
+    github: string
+    telegram: string
+  }
+}
+
+export interface Content {
+  profile: Profile
+  hero: HeroContent
+  about: AboutContent
+  skills: SkillsContent
+  projects: ProjectsContent
+  contact: ContactContent
+  footer: FooterContent
+}
+
+// Utility types
+export type Theme = 'dark' | 'light'
+export type AnimationType = 'fade' | 'slide' | 'scale' | 'none'
+export type DeviceType = 'mobile' | 'tablet' | 'desktop'
+
+// Component props types
+export interface BaseComponentProps {
+  className?: string
+  children?: React.ReactNode
+}
+
+export interface AnimatedComponentProps extends BaseComponentProps {
+  animation?: AnimationType
+  delay?: number
+  duration?: number
+}
