@@ -101,3 +101,55 @@ npm run update "Update portfolio with new features"
 If you prefer manual control:
 
 ```bash
+# 1. Build the project
+npm run build
+
+# 2. Commit changes
+git add .
+git commit -m "Update portfolio"
+
+# 3. Push to GitHub
+git push origin main
+
+# 4. GitHub Actions will automatically deploy
+```
+
+### Method 3: Using GitHub CLI
+
+```bash
+# Install GitHub CLI
+npm install -g @github/cli
+
+# Authenticate
+gh auth login
+
+# Deploy
+gh workflow run deploy.yml
+```
+
+## 📝 Script Options
+
+All deployment scripts support the following options:
+
+| Option | Description |
+|--------|-------------|
+| `-h, --help` | Show help message |
+| `-t, --test` | Run tests before building |
+| `-b, --build` | Only build, don't deploy |
+| `-f, --force` | Force deployment without confirmation |
+| `-s, --status` | Show deployment status |
+
+### Examples:
+
+```bash
+# Run tests before deploying
+npm run update -- -t "Add new skills section"
+
+# Only build (don't deploy)
+npm run update -- -b
+
+# Force deployment without confirmation
+npm run update -- -f "Quick fix"
+
+# Show deployment status
+npm run update -- -s
