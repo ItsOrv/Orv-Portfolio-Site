@@ -153,3 +153,54 @@ npm run update -- -f "Quick fix"
 
 # Show deployment status
 npm run update -- -s
+```
+
+## 🔍 Monitoring Deployment
+
+### 1. GitHub Actions
+- Go to: `https://github.com/ItsOrv/Orv-Site/actions`
+- Check the status of your deployment
+- View logs if there are any issues
+
+### 2. Your Live Site
+- URL: `https://itsorv.github.io/Orv-Site/`
+- It may take 5-10 minutes for changes to be live
+
+### 3. Build Status
+The GitHub Actions workflow will:
+- ✅ Install dependencies
+- ✅ Build the project
+- ✅ Deploy to GitHub Pages
+- ✅ Update your live site
+
+## 🛠️ Troubleshooting
+
+### Common Issues:
+
+#### 1. Authentication Error (403)
+```
+remote: Permission to ItsOrv/Orv-Site.git denied
+```
+**Solution:**
+- Use Personal Access Token instead of password
+- Or set up SSH key authentication
+- Or use GitHub CLI
+
+#### 2. Build Failures
+```
+Build failed in 18.11s
+```
+**Solution:**
+- Check for TypeScript errors: `npm run build`
+- Fix any linting issues: `npm run lint`
+- Ensure all dependencies are installed: `npm install`
+
+#### 3. GitHub Actions Not Triggering
+**Solution:**
+- Ensure GitHub Pages is enabled in repository settings
+- Check that the workflow file is in `.github/workflows/`
+- Verify you're pushing to the `main` branch
+
+#### 4. Site Not Updating
+**Solution:**
+- Wait 5-10 minutes for GitHub Pages to update
