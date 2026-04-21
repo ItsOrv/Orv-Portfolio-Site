@@ -152,40 +152,6 @@ function App() {
         <div ref={containerRef} className="relative overflow-hidden">
       {/* Clean static background */}
       <div className="fixed inset-0 bg-slate-950" />
-        />
-        
-        {/* Animated noise texture overlay */}
-        <motion.div 
-          style={{ opacity: noiseOpacity }}
-          className="absolute inset-0 noise-texture"
-        />
-
-        {/* Premium floating particles with smooth scroll animation */}
-        <div className="absolute inset-0">
-          {particleTransforms.map((transform, i) => (
-            <motion.div
-              key={i}
-              className="absolute w-2 h-2 bg-blue-400/30 rounded-full"
-              style={{
-                left: `${(i * 5.26) % 100}%`,
-                top: `${(i * 7.37) % 100}%`,
-                x: transform.x,
-                y: transform.y,
-                opacity: transform.opacity,
-              }}
-              animate={{
-                scale: [1, 1.2, 1],
-              }}
-              transition={{
-                duration: 4 + (i % 3),
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: i * 0.2,
-              }}
-            />
-          ))}
-        </div>
-      </div>
 
       {/* Executive Navigation Header */}
       <motion.header 
