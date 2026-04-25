@@ -21,3 +21,51 @@ const ProjectDetail = () => {
       </div>
     )
   }
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'completed': return 'text-green-400 bg-green-400/20'
+      case 'in-progress': return 'text-yellow-400 bg-yellow-400/20'
+      case 'planned': return 'text-blue-400 bg-blue-400/20'
+      default: return 'text-slate-400 bg-slate-400/20'
+    }
+  }
+
+  const getDifficultyColor = (difficulty: string) => {
+    switch (difficulty) {
+      case 'beginner': return 'text-green-400 bg-green-400/20'
+      case 'intermediate': return 'text-yellow-400 bg-yellow-400/20'
+      case 'advanced': return 'text-red-400 bg-red-400/20'
+      default: return 'text-slate-400 bg-slate-400/20'
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-slate-950">
+      {/* Header */}
+      <div className="relative">
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20" />
+        <div className="relative container mx-auto px-4 py-16">
+          <Link to="/" className="inline-flex items-center text-slate-300 hover:text-white mb-8 transition-colors">
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back to Projects
+          </Link>
+          
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="max-w-4xl"
+          >
+            <div className="flex flex-wrap items-center gap-4 mb-6">
+              <span className={`px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(project.status)}`}>
+                {project.status.replace('-', ' ').toUpperCase()}
+              </span>
+              <span className={`px-3 py-1 rounded-full text-sm font-medium ${getDifficultyColor(project.difficulty)}`}>
+                {project.difficulty.toUpperCase()}
+              </span>
+            </div>
+            
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
+              {project.title}
+            </h1>
