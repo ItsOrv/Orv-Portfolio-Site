@@ -69,3 +69,50 @@ const ProjectDetail = () => {
             <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
               {project.title}
             </h1>
+            
+            <p className="text-xl text-slate-300 mb-8 leading-relaxed">
+              {project.description}
+            </p>
+            
+            <div className="flex flex-wrap gap-4">
+              {project.githubUrl && (
+                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-executive">
+                  <Github className="w-4 h-4 mr-2" />
+                  View Code
+                </a>
+              )}
+              {project.liveUrl && (
+                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-executive">
+                  <ExternalLink className="w-4 h-4 mr-2" />
+                  Live Demo
+                </a>
+              )}
+              {project.demoUrl && (
+                <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="btn-executive">
+                  <Play className="w-4 h-4 mr-2" />
+                  Demo
+                </a>
+              )}
+            </div>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Project Details */}
+      <div className="container mx-auto px-4 py-16">
+        <div className="grid lg:grid-cols-3 gap-12">
+          {/* Main Content */}
+          <div className="lg:col-span-2 space-y-12">
+            {/* Technologies */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="premium-card"
+            >
+              <h2 className="text-2xl font-bold text-white mb-6">Technologies Used</h2>
+              <div className="flex flex-wrap gap-3">
+                {project.technologies.map((tech, index) => (
+                  <span key={index} className="px-4 py-2 bg-blue-500/20 text-blue-400 rounded-lg font-medium">
+                    {tech}
+                  </span>
