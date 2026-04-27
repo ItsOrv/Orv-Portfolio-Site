@@ -116,3 +116,51 @@ const ProjectDetail = () => {
                   <span key={index} className="px-4 py-2 bg-blue-500/20 text-blue-400 rounded-lg font-medium">
                     {tech}
                   </span>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Challenges & Solutions */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="premium-card"
+            >
+              <h2 className="text-2xl font-bold text-white mb-6">Challenges & Solutions</h2>
+              <div className="space-y-6">
+                {project.challenges.map((challenge, index) => (
+                  <div key={index} className="flex items-start gap-4">
+                    <div className="flex-shrink-0 w-8 h-8 bg-red-500/20 rounded-full flex items-center justify-center">
+                      <AlertCircle className="w-4 h-4 text-red-400" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-white mb-2">Challenge {index + 1}</h3>
+                      <p className="text-slate-300 mb-3">{challenge}</p>
+                      <div className="flex items-start gap-2">
+                        <CheckCircle className="w-4 h-4 text-green-400 mt-1 flex-shrink-0" />
+                        <p className="text-green-400">{project.solutions[index]}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Results */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="premium-card"
+            >
+              <h2 className="text-2xl font-bold text-white mb-6">Results & Impact</h2>
+              <div className="grid md:grid-cols-2 gap-4">
+                {project.results.map((result, index) => (
+                  <div key={index} className="flex items-center gap-3 p-4 bg-green-500/10 rounded-lg">
+                    <Target className="w-5 h-5 text-green-400 flex-shrink-0" />
+                    <p className="text-green-400 font-medium">{result}</p>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
