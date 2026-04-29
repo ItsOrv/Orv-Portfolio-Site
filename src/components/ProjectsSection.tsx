@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import { projects } from '../content'
+import { getFeaturedProjects } from '../data/projects'
 
 const ProjectsSection = () => {
   return (
