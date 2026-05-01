@@ -69,15 +69,6 @@ const ProjectsSection = () => {
                 </div>
               </div>
             </Link>
-                  <span
-                    key={tech}
-                    className="px-3 py-1 bg-slate-800/50 text-slate-300 text-sm rounded-full"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
           </motion.div>
         ))}
       </div>

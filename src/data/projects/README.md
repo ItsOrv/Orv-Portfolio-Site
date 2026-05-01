@@ -1,0 +1,39 @@
+# Project Management System
+
+This directory contains all project data for the portfolio website. Each project is defined in its own TypeScript file following a consistent structure.
+
+## Adding a New Project
+
+To add a new project to the portfolio:
+
+### 1. Create a new project file
+
+Create a new file in this directory with the naming convention: `project-name.ts`
+
+Example: `my-awesome-project.ts`
+
+### 2. Define the project data
+
+Use the following template:
+
+```typescript
+import { Project } from '../../types/project'
+
+export const myAwesomeProject: Project = {
+  id: 'my-awesome-project',
+  title: 'My Awesome Project',
+  description: 'A detailed description of your project. This should be comprehensive and explain what the project does, its purpose, and key features.',
+  shortDescription: 'A brief description for the project cards',
+  image: '/images/projects/my-awesome-project.jpg',
+  technologies: ['React', 'TypeScript', 'Node.js', 'MongoDB'],
+  category: 'web-development', // or 'telegram-bot', 'cybersecurity', 'ai-ml'
+  status: 'completed', // 'completed', 'in-progress', or 'planned'
+  featured: true, // Set to true to show in featured projects
+  githubUrl: 'https://github.com/username/repo',
+  liveUrl: 'https://your-project.com',
+  demoUrl: 'https://demo.your-project.com', // Optional
+  startDate: '2024-01-01',
+  endDate: '2024-03-01', // Optional for ongoing projects
+  team: ['Your Name (Role)'], // Optional
+  challenges: [
+    'Challenge 1 description',
