@@ -37,3 +37,50 @@ export const myAwesomeProject: Project = {
   team: ['Your Name (Role)'], // Optional
   challenges: [
     'Challenge 1 description',
+    'Challenge 2 description',
+    // Add more challenges
+  ],
+  solutions: [
+    'Solution 1 description',
+    'Solution 2 description',
+    // Add corresponding solutions
+  ],
+  results: [
+    'Result 1 with metrics',
+    'Result 2 with metrics',
+    // Add more results
+  ],
+  screenshots: [
+    '/images/projects/my-awesome-project/screenshot1.jpg',
+    '/images/projects/my-awesome-project/screenshot2.jpg',
+    // Add more screenshots
+  ],
+  videoUrl: 'https://youtube.com/watch?v=example', // Optional
+  tags: ['tag1', 'tag2', 'tag3'],
+  difficulty: 'intermediate', // 'beginner', 'intermediate', or 'advanced'
+  timeSpent: '2 months',
+  client: 'Client Name', // Optional
+  industry: 'Industry Name' // Optional
+}
+```
+
+### 3. Export the project
+
+Add your project to the exports in `index.ts`:
+
+```typescript
+// Import your project
+import { myAwesomeProject } from './my-awesome-project'
+
+// Add to projects array
+export const projects: Project[] = [
+  telegramBotManager,
+  cybersecurityDashboard,
+  aiAutomationTool,
+  myAwesomeProject // Add your project here
+]
+
+// Export individually
+export { telegramBotManager, cybersecurityDashboard, aiAutomationTool, myAwesomeProject }
+```
+
