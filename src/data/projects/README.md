@@ -132,3 +132,9 @@ The system automatically:
 ```
 src/data/projects/
 ├── README.md (this file)
+├── index.ts (exports and helper functions)
+├── telegram-bot-manager.ts
+├── cybersecurity-dashboard.ts
+├── ai-automation-tool.ts
+└── your-new-project.ts
+```
