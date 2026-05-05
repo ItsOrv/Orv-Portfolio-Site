@@ -39,3 +39,6 @@ export const aiAutomationTool: Project = {
   tags: ['ai', 'automation', 'machine-learning', 'nlp', 'workflow', 'python'],
   difficulty: 'advanced',
   timeSpent: '3 months (ongoing)',
+  client: 'Tech Startup',
+  industry: 'Artificial Intelligence'
+}
