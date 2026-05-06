@@ -43,3 +43,4 @@ export const cybersecurityDashboard: Project = {
   timeSpent: '2.5 months',
   client: 'Security Company',
   industry: 'Cybersecurity'
+}
