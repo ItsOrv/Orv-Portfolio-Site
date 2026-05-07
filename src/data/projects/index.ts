@@ -44,3 +44,16 @@ export const projectCategories: ProjectCategory[] = [
 // Helper functions
 export const getProjectById = (id: string): Project | undefined => {
   return projects.find(project => project.id === id)
+}
+
+export const getFeaturedProjects = (): Project[] => {
+  return projects.filter(project => project.featured)
+}
+
+export const getProjectsByCategory = (category: string): Project[] => {
+  return projects.filter(project => project.category === category)
+}
+
+export const getProjectsByStatus = (status: Project['status']): Project[] => {
+  return projects.filter(project => project.status === status)
+}
