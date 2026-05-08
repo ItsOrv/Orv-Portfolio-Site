@@ -33,3 +33,16 @@ export const telegramBotManager: Project = {
     'Processed over 1M messages per day',
     'Achieved 99.9% uptime',
     'Reduced response time by 60%'
+  ],
+  screenshots: [
+    '/images/projects/telegram-bot-manager/dashboard.jpg',
+    '/images/projects/telegram-bot-manager/analytics.jpg',
+    '/images/projects/telegram-bot-manager/bot-config.jpg'
+  ],
+  videoUrl: 'https://youtube.com/watch?v=example',
+  tags: ['telegram', 'bot', 'management', 'python', 'django', 'analytics'],
+  difficulty: 'advanced',
+  timeSpent: '2 months',
+  client: 'Internal Project',
+  industry: 'Technology'
+}
