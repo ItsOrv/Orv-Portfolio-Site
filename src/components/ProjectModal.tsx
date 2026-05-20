@@ -151,3 +151,51 @@ const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) => {
                             <div key={index} className="flex items-center gap-3 p-3 bg-green-500/10 rounded-lg">
                               <Target className="w-4 h-4 text-green-400 flex-shrink-0" />
                               <p className="text-green-400 font-medium text-sm">{result}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Sidebar */}
+                    <div className="space-y-6">
+                      {/* Project Info */}
+                      <div className="premium-card">
+                        <h3 className="text-lg font-bold text-white mb-4">Project Info</h3>
+                        <div className="space-y-3">
+                          <div className="flex items-center gap-3">
+                            <Calendar className="w-4 h-4 text-blue-400" />
+                            <div>
+                              <p className="text-slate-400 text-xs">Start Date</p>
+                              <p className="text-white text-sm">{new Date(project.startDate).toLocaleDateString()}</p>
+                            </div>
+                          </div>
+                          
+                          {project.endDate && (
+                            <div className="flex items-center gap-3">
+                              <Calendar className="w-4 h-4 text-blue-400" />
+                              <div>
+                                <p className="text-slate-400 text-xs">End Date</p>
+                                <p className="text-white text-sm">{new Date(project.endDate).toLocaleDateString()}</p>
+                              </div>
+                            </div>
+                          )}
+                          
+                          <div className="flex items-center gap-3">
+                            <Clock className="w-4 h-4 text-blue-400" />
+                            <div>
+                              <p className="text-slate-400 text-xs">Time Spent</p>
+                              <p className="text-white text-sm">{project.timeSpent}</p>
+                            </div>
+                          </div>
+                          
+                          {project.team && (
+                            <div className="flex items-center gap-3">
+                              <Users className="w-4 h-4 text-blue-400" />
+                              <div>
+                                <p className="text-slate-400 text-xs">Team</p>
+                                <p className="text-white text-sm">{project.team.length} member{project.team.length > 1 ? 's' : ''}</p>
+                              </div>
+                            </div>
+                          )}
+                        </div>
