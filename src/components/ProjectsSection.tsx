@@ -1,10 +1,18 @@
 import { motion } from 'framer-motion'
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
 import { projects } from '../content'
 import { getFeaturedProjects } from '../data/projects'
+import ProjectModal from './ProjectModal'
+import type { Project } from '../types/project'
 
 const ProjectsSection = () => {
   const featuredProjects = getFeaturedProjects()
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null)
+  const [isModalOpen, setIsModalOpen] = useState(false)
+
+  const openModal = (project: Project) => {
+    setSelectedProject(project)
+    setIsModalOpen(true)
 
   return (
     <div className="space-y-12">
