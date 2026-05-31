@@ -1,32 +1,22 @@
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { useState } from 'react'
 import { projects } from '../content'
 import { getFeaturedProjects } from '../data/projects'
-import ProjectModal from './ProjectModal'
 import type { Project } from '../types/project'
+import { X, Github, Globe, Youtube, Users, Code, CheckCircle, Target } from 'lucide-react'
 
 const ProjectsSection = () => {
   const featuredProjects = getFeaturedProjects()
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
-  const [isModalOpen, setIsModalOpen] = useState(false)
 
-  const openModal = (project: Project) => {
-    // Scroll to projects section first
-    const projectsSection = document.getElementById('projects-section')
-    if (projectsSection) {
-      projectsSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
-    
-    // Small delay to allow scroll to complete
-    setTimeout(() => {
+  const toggleProjectDetails = (project: Project) => {
+    if (selectedProject?.id === project.id) {
+      // If same project is clicked, close it
+      setSelectedProject(null)
+    } else {
+      // Open new project details
       setSelectedProject(project)
-      setIsModalOpen(true)
-    }, 300)
-  }
-
-  const closeModal = () => {
-    setIsModalOpen(false)
-    setSelectedProject(null)
+    }
   }
 
   return (
@@ -45,7 +35,7 @@ const ProjectsSection = () => {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="space-y-8">
           {featuredProjects.map((project, index) => (
             <motion.div
               key={project.id}
@@ -53,7 +43,7 @@ const ProjectsSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
               viewport={{ once: true }}
-              className="project-showcase hover-lift-executive group cursor-pointer"
+              className="project-showcase hover-lift-executive group"
               onClick={() => openModal(project)}
             >
               <div className="premium-card-content h-full flex flex-col">
