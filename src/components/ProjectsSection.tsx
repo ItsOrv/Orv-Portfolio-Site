@@ -121,6 +121,59 @@ const ProjectsSection = () => {
 
                       {/* Technologies */}
                       <div>
+                        <h4 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+                          <Code className="w-5 h-5 text-blue-400" /> Technologies
+                        </h4>
+                        <div className="flex flex-wrap gap-2">
+                          {project.technologies.map((tech) => (
+                            <span key={tech} className="px-3 py-1 bg-slate-800/60 text-slate-200 text-sm rounded-full">
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Links */}
+                      <div>
+                        <h4 className="text-lg font-semibold text-white mb-3">Links</h4>
+                        <div className="flex flex-wrap gap-3">
+                          {project.githubUrl && (
+                            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-executive-sm flex items-center gap-2">
+                              <Github className="w-4 h-4" /> GitHub
+                            </a>
+                          )}
+                          {project.liveUrl && (
+                            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-executive-sm flex items-center gap-2">
+                              <Globe className="w-4 h-4" /> Live Demo
+                            </a>
+                          )}
+                          {project.videoUrl && (
+                            <a href={project.videoUrl} target="_blank" rel="noopener noreferrer" className="btn-executive-sm flex items-center gap-2">
+                              <Youtube className="w-4 h-4" /> Demo Video
+                            </a>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Challenges, Solutions, Results */}
+                      {project.challenges && project.challenges.length > 0 && (
+                        <div>
+                          <h4 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+                            <Target className="w-5 h-5 text-red-400" /> Challenges
+                          </h4>
+                          <ul className="space-y-2">
+                            {project.challenges.map((item, i) => (
+                              <li key={i} className="text-slate-300">
+                                {item}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      {project.solutions && project.solutions.length > 0 && (
+                        <div>
+                          <h4 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
               </div>
             </motion.div>
           ))}
