@@ -174,18 +174,58 @@ const ProjectsSection = () => {
                       {project.solutions && project.solutions.length > 0 && (
                         <div>
                           <h4 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+                            <CheckCircle className="w-5 h-5 text-emerald-400" /> Solutions
+                          </h4>
+                          <ul className="space-y-2">
+                            {project.solutions.map((item, i) => (
+                              <li key={i} className="text-slate-300">
+                                {item}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      {project.results && project.results.length > 0 && (
+                        <div>
+                          <h4 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+                            <Code className="w-5 h-5 text-purple-400" /> Results
+                          </h4>
+                          <ul className="space-y-2">
+                            {project.results.map((item, i) => (
+                              <li key={i} className="text-slate-300">
+                                {item}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      {/* Team */}
+                      {project.team && project.team.length > 0 && (
+                        <div>
+                          <h4 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+                            <Users className="w-5 h-5 text-orange-400" /> Team
+                          </h4>
+                          <ul className="space-y-2">
+                            {project.team.map((member, i) => (
+                              <li key={i} className="text-slate-300">
+                                {member}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             </motion.div>
           ))}
         </div>
       </div>
 
-      {/* Project Modal */}
-      <ProjectModal 
-        project={selectedProject} 
-        isOpen={isModalOpen} 
-        onClose={closeModal} 
-      />
     </>
   )
 }
