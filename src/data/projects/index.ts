@@ -16,10 +16,21 @@ export const projects: Project[] = [
   telegramPanel,
   telegramChainStore,
   aiPdfTranslate,
+  aiShopAssistant,
+  orvHub
 ]
 
 // Export individual projects
-export { telegramBotManager, cybersecurityDashboard, aiAutomationTool }
+export { 
+  telegramBotManager, 
+  cybersecurityDashboard, 
+  aiAutomationTool,
+  telegramPanel,
+  telegramChainStore,
+  aiPdfTranslate,
+  aiShopAssistant,
+  orvHub
+}
 
 // Project categories
 export const projectCategories: ProjectCategory[] = [
