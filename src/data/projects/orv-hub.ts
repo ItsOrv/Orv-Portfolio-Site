@@ -36,3 +36,11 @@ const orvHub: Project = {
   ],
   screenshots: [],
   videoUrl: undefined,
+  tags: ['typescript', 'react', 'project-management', 'collaboration', 'real-time', 'development-hub'],
+  difficulty: 'advanced',
+  timeSpent: '4 weeks',
+  client: 'Personal Project',
+  industry: 'Software Development'
+}
+
+export default orvHub
