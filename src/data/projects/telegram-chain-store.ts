@@ -40,3 +40,7 @@ const telegramChainStore: Project = {
   difficulty: 'advanced',
   timeSpent: '3 weeks',
   client: 'Open Source',
+  industry: 'E-commerce'
+}
+
+export default telegramChainStore
