@@ -1,14 +1,3 @@
-import { useEffect, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { useTypeSound } from '../utils/typeSound'
-import TypeSoundPreload from './TypeSound'
-
-const BootScreen = () => {
-  const [currentLine, setCurrentLine] = useState(0)
-  const [isComplete, setIsComplete] = useState(false)
-
-  const bootLines = [
-    'Booting orv.dev...',
     '█ Initializing terminal interface...',
     '█ Loading system modules...',
     '█ Establishing secure connection...',
