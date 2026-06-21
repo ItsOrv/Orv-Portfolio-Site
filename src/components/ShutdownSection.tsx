@@ -1,5 +1,3 @@
-import { motion } from 'framer-motion'
-
 const ShutdownSection = () => {
   return (
     <div className="w-full h-full flex flex-col items-center justify-center bg-terminal-bg">
