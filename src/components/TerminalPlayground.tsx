@@ -1,14 +1,3 @@
-import { useState, useRef } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { useTypeSound } from '../utils/typeSound'
-import TypeSoundPreload from './TypeSound'
-import { Terminal, X } from 'lucide-react'
-
-const COMMANDS: Record<string, string> = {
-  help: 'Available commands: help, cd skills, open projects, whoami, sudo rm -rf /',
-  'cd skills': 'Switched to skills directory. Listing skills...\n- Python\n- React\n- Linux\n- AI/ML',
-  'open projects': 'Opening projects...\n- telegram-shop-bot\n- ai-news-engine\n- p2p-torrent-site',
-  whoami: 'orv (privileged user)',
 }
 
 const TerminalPlayground = () => {
