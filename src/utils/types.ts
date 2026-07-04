@@ -1,6 +1,3 @@
-// Type definitions for better type safety
-
-export interface Skill {
   name: string
   level: number
 }
