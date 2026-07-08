@@ -1,26 +1,24 @@
-# Orv Portfolio Website
+# Orv Portfolio
 
-A modern, interactive portfolio website built with React, TypeScript, and advanced web technologies. Features a terminal-inspired design with smooth animations and professional styling.
+A modern, minimalist portfolio website built with React and TypeScript. Features a clean terminal-inspired design with smooth animations and optimized performance.
 
-## Features
+## 🚀 Quick Start
 
-- Terminal-Inspired Design: Modern terminal aesthetic with typing animations
-- Smooth Animations: Powered by Framer Motion and GSAP
-- Responsive Design: Fully responsive across all devices
-- Interactive Elements: Terminal playground, typing sounds, background music
-- Professional Sections: About, Skills, Projects, Contact sections
-- Customizable Content: All content managed through `src/content.ts`
+```bash
+# Clone repository
+git clone https://github.com/ItsOrv/Orv-Site.git
+cd Orv-Site
 
-## Tech Stack
+# Install dependencies
+npm install
 
-- Frontend: React 18, TypeScript
-- Build Tool: Vite
-- Styling: Tailwind CSS
-- Animations: Framer Motion, GSAP, ScrollTrigger
-- Smooth Scrolling: Lenis
-- Audio: Custom typing sounds and background music
+# Start development server
+npm run dev
+```
 
-## Project Structure
+Visit `http://localhost:5173` to view the site.
+
+## 🛠️ Tech Stack
 
 ```
 src/
