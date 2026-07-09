@@ -20,41 +20,48 @@ Visit `http://localhost:5173` to view the site.
 
 ## 🛠️ Tech Stack
 
+- **React 19** - UI framework
+- **TypeScript** - Type safety
+- **Vite** - Build tool
+- **Tailwind CSS** - Styling
+- **Framer Motion** - Animations
+- **GSAP** - Advanced animations
+- **Lenis** - Smooth scrolling
+
+## 📦 Scripts
+
+```bash
+npm run dev      # Development server
+npm run build    # Production build
+npm run preview  # Preview production build
+npm run lint     # Run ESLint
+npm run test     # Run tests
+npm run deploy   # Deploy to GitHub Pages
+```
+
+## 🏗️ Project Structure
+
 ```
 src/
-├── components/          # React components
-│   ├── AboutSection.tsx
-│   ├── SkillsSection.tsx
-│   ├── ProjectsSection.tsx
-│   ├── ContactSection.tsx
-│   ├── BootScreen.tsx
-│   ├── HeroTerminal.tsx
-│   ├── BackgroundMusic.tsx
-│   ├── TerminalPlayground.tsx
-│   └── ...
-├── content.ts          # All customizable content
-├── App.tsx            # Main application component
-├── main.tsx           # React entry point
-└── index.css          # Global styles and Tailwind
+├── components/     # React components
+├── data/          # Project data
+├── types/         # TypeScript types
+├── test/          # Test files
+├── App.tsx        # Main app component
+└── content.ts     # Content configuration
 ```
 
-## Design Features
+## 🎨 Customization
 
-- Glass Morphism: Modern glass effects and blur
-- Gradient Backgrounds: Dynamic animated gradients
-- Terminal Headers: macOS-style terminal windows
-- Progress Bars: Animated skill progress indicators
-- Hover Effects: Smooth hover animations
-- Particle System: Floating animated particles
+All content is managed in `src/content.ts`. Edit this file to customize:
+- Profile information
+- Skills and projects
+- Contact details
+- Section content
 
-## Getting Started
+## 📄 License
 
-### Prerequisites
-
-- Node.js 18+ 
-- npm or yarn
-
-### Installation
+MIT
 
 1. Clone the repository:
 ```bash
