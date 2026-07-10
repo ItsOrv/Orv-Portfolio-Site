@@ -62,54 +62,6 @@ All content is managed in `src/content.ts`. Edit this file to customize:
 ## 📄 License
 
 MIT
-
-1. Clone the repository:
-```bash
-git clone https://github.com/ItsOrv/Orv-Site.git
-cd Orv-Site
-```
-
-2. Install dependencies:
-```bash
-npm install
-```
-
-3. Start development server:
-```bash
-npm run dev
-```
-
-4. Open [http://localhost:5173](http://localhost:5173) in your browser
-
-### Build for Production
-
-```bash
-npm run build
-```
-
-## Deployment
-
-### Netlify (Recommended)
-
-1. Build the project:
-```bash
-npm run build
-```
-
-2. Deploy to Netlify:
-   - Connect your GitHub repository to Netlify
-   - Set build command: `npm run build`
-   - Set publish directory: `dist`
-   - Deploy automatically on push to main branch
-
-### Vercel
-
-1. Install Vercel CLI:
-```bash
-npm i -g vercel
-```
-
-2. Deploy:
 ```bash
 vercel
 ```
