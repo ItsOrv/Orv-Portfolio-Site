@@ -1,11 +1,43 @@
 # Orv Portfolio
 
-A modern, minimalist portfolio website built with React and TypeScript. Features a clean terminal-inspired design with smooth animations and optimized performance.
+A modern, performance-optimized portfolio website built with React and TypeScript. Features a clean terminal-inspired design with smooth animations and a fully responsive layout.
 
-## 🚀 Quick Start
+## Overview
+
+This portfolio showcases professional work, skills, and projects with an emphasis on performance and user experience. Built with modern web technologies and best practices.
+
+## Tech Stack
+
+- **Framework:** React 19 with TypeScript
+- **Build Tool:** Vite 7
+- **Styling:** Tailwind CSS
+- **Animations:** Framer Motion, GSAP with ScrollTrigger
+- **Smooth Scrolling:** Lenis
+- **Icons:** Lucide React
+- **Testing:** Vitest, React Testing Library
+
+## Features
+
+- Terminal-inspired UI with macOS-style window headers
+- Smooth scroll animations and transitions
+- Fully responsive design (mobile, tablet, desktop)
+- Performance optimized with lazy loading and code splitting
+- Accessible components with ARIA labels
+- SEO-friendly structure
+- Background music with controls
+- Project showcase with detailed information
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18 or higher
+- npm or yarn package manager
+
+### Installation
 
 ```bash
-# Clone repository
+# Clone the repository
 git clone https://github.com/ItsOrv/Orv-Site.git
 cd Orv-Site
 
@@ -16,25 +48,12 @@ npm install
 npm run dev
 ```
 
-Visit `http://localhost:5173` to view the site.
+The application will be available at `http://localhost:5173`
 
-## 🛠️ Tech Stack
-
-- **React 19** - UI framework
-- **TypeScript** - Type safety
-- **Vite** - Build tool
-- **Tailwind CSS** - Styling
-- **Framer Motion** - Animations
-- **GSAP** - Advanced animations
-- **Lenis** - Smooth scrolling
-
-## 📦 Scripts
+### Build for Production
 
 ```bash
-npm run dev      # Development server
-npm run build    # Production build
-npm run preview  # Preview production build
-npm run lint     # Run ESLint
+npm run build
 npm run test     # Run tests
 npm run deploy   # Deploy to GitHub Pages
 ```
