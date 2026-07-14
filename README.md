@@ -54,33 +54,65 @@ The application will be available at `http://localhost:5173`
 
 ```bash
 npm run build
-npm run test     # Run tests
-npm run deploy   # Deploy to GitHub Pages
 ```
 
-## 🏗️ Project Structure
+The production build will be generated in the `dist` directory.
+
+## Project Structure
 
 ```
 src/
-├── components/     # React components
-├── data/          # Project data
-├── types/         # TypeScript types
-├── test/          # Test files
-├── App.tsx        # Main app component
-└── content.ts     # Content configuration
+├── components/          # React components
+│   ├── AboutSection.tsx
+│   ├── SkillsSection.tsx
+│   ├── ProjectsSection.tsx
+│   ├── ContactSection.tsx
+│   ├── BackgroundMusic.tsx
+│   ├── ErrorBoundary.tsx
+│   └── MobileMenu.tsx
+├── data/
+│   └── projects/       # Project data files
+├── types/              # TypeScript type definitions
+├── test/               # Test files
+├── content.ts          # Centralized content configuration
+├── App.tsx             # Main application component
+└── main.tsx            # Application entry point
 ```
 
-## 🎨 Customization
+## Available Scripts
 
-All content is managed in `src/content.ts`. Edit this file to customize:
-- Profile information
-- Skills and projects
-- Contact details
-- Section content
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build locally
+- `npm run lint` - Run ESLint
+- `npm test` - Run tests in watch mode
+- `npm run test:run` - Run tests once
+- `npm run test:coverage` - Run tests with coverage report
+- `npm run deploy` - Deploy to GitHub Pages
 
-## 📄 License
+## Customization
 
-MIT
+All content is managed through `src/content.ts`. Update the following:
+
+- Profile information and bio
+- Skills and expertise levels
+- Project details and descriptions
+- Contact information and social links
+- Section headings and terminal commands
+
+Project data is organized in `src/data/projects/` with individual TypeScript files for each project.
+
+## Deployment
+
+### GitHub Pages
+
+The project is configured for GitHub Pages deployment:
+
+```bash
+npm run deploy
+```
+
+This will build the project and deploy it to the `gh-pages` branch.
 
 ---
 
