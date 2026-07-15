@@ -114,6 +114,56 @@ npm run deploy
 
 This will build the project and deploy it to the `gh-pages` branch.
 
+### Other Platforms
+
+The project can be deployed to any static hosting service:
+
+1. Build the project: `npm run build`
+2. Upload the `dist` directory to your hosting service
+3. Configure your server to serve `index.html` for all routes (SPA routing)
+
+## Performance
+
+- Code splitting with lazy-loaded components
+- Optimized bundle size with tree shaking
+- Efficient animations with GSAP
+- Smooth scrolling with Lenis
+- Mobile-optimized with reduced animations on low-end devices
+
+## Browser Support
+
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+
+## Development
+
+### Code Style
+
+- TypeScript strict mode enabled
+- ESLint for code quality
+- Prettier for code formatting (via VS Code settings)
+
+### Testing
+
+Tests are written using Vitest and React Testing Library. Run tests with:
+
+```bash
+npm test
+```
+
+## License
+
+This project is private and proprietary.
+
+## Contact
+
+- **Email:** poriya.saw@gmail.com
+- **GitHub:** [@ItsOrv](https://github.com/ItsOrv)
+- **LinkedIn:** [ItsOrv](https://linkedin.com/in/ItsOrv)
+- **Telegram:** [@Pouria_Orv](https://t.me/Pouria_Orv)
+
 ---
 
-Built with ❤️ by [Orv](https://github.com/ItsOrv)
+Built with React, TypeScript, and modern web technologies.
