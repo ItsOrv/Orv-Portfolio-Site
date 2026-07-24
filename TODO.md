@@ -40,3 +40,55 @@ This document tracks incomplete features, known issues, and remaining work for t
 - [ ] Performance monitoring utilities referenced in codebase are not present
 
 ## Known Issues
+
+### Technical Debt
+- [ ] Some project data files use different export patterns (default vs named exports)
+- [ ] Type definitions could be more comprehensive
+- [ ] Error boundaries may need more robust error handling
+
+### UI/UX
+- [ ] Mobile menu animations could be smoother
+- [ ] Background music controls could be more prominent
+- [ ] Terminal command animations might need performance tuning on low-end devices
+
+### Documentation
+- [ ] API documentation for component props is missing
+- [ ] Architecture decision records (ADRs) would be beneficial
+- [ ] Deployment scripts documentation could be more detailed
+
+## Future Enhancements
+
+### Features
+- [ ] Blog section for technical articles
+- [ ] Dark/light theme toggle
+- [ ] Multi-language support (i18n)
+- [ ] Project filtering and search functionality
+- [ ] RSS feed generation
+
+### Infrastructure
+- [ ] CI/CD pipeline with automated testing
+- [ ] Automated dependency updates (Dependabot)
+- [ ] Automated performance monitoring
+- [ ] Error tracking and reporting (Sentry integration)
+
+### Content
+- [ ] Add more detailed project case studies
+- [ ] Include testimonials or recommendations
+- [ ] Add a timeline view for career history
+- [ ] Implement a contact form with backend integration
+
+## Notes
+
+- The project structure is well-organized but some areas need consolidation
+- Performance optimizations are in place but can be further improved
+- The codebase follows modern React patterns but could benefit from more comprehensive testing
+- Documentation exists but some areas need expansion
+
+## Contributing
+
+If you're working on any of these items, please:
+1. Create an issue or update this TODO list
+2. Follow the contribution guidelines in CONTRIBUTING.md
+3. Write tests for new features
+4. Update documentation as needed
+
