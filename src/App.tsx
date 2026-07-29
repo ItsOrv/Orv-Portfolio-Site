@@ -4,8 +4,8 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { hero, about, skills, projects, contact, footer } from './content'
+import { getFeaturedProjects } from './data/projects'
 
-// Lazy load components for better performance
 const AboutSection = lazy(() => import('./components/AboutSection'))
 const SkillsSection = lazy(() => import('./components/SkillsSection'))
 const ProjectsSection = lazy(() => import('./components/ProjectsSection'))
@@ -18,14 +18,18 @@ gsap.registerPlugin(ScrollTrigger)
 
 function App() {
   const containerRef = useRef<HTMLDivElement>(null)
+  const lastTouchYRef = useRef<number>(0)
   const { scrollYProgress } = useScroll()
   
   const progressWidth = useTransform(scrollYProgress, [0, 1], ['0%', '100%'])
   const headerOpacity = useTransform(scrollYProgress, [0, 0.1], [0, 1])
-  
-  // Removed animated background elements for cleaner experience
 
   useEffect(() => {
+    // Check if we're in browser environment
+    if (typeof window === 'undefined' || typeof navigator === 'undefined') {
+      return
+    }
+
     // Detect mobile device and performance mode
     const isMobile = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(navigator.userAgent)
     const isLowEnd = navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4
@@ -45,24 +49,34 @@ function App() {
           const scrollTop = document.documentElement.scrollTop || document.body.scrollTop
           const scrollHeight = document.documentElement.scrollHeight || document.body.scrollHeight
           const clientHeight = document.documentElement.clientHeight || window.innerHeight
+          const currentTouchY = e.touches[0]?.clientY || 0
           
-          // Prevent overscroll at top
-          if (scrollTop <= 0 && e.touches[0].clientY > e.touches[0].clientY) {
+          // Prevent overscroll at top (scrolling up when already at top)
+          if (scrollTop <= 0 && currentTouchY > lastTouchYRef.current) {
             e.preventDefault()
           }
           
-          // Prevent overscroll at bottom
-          if (scrollTop + clientHeight >= scrollHeight && e.touches[0].clientY < e.touches[0].clientY) {
+          // Prevent overscroll at bottom (scrolling down when already at bottom)
+          if (scrollTop + clientHeight >= scrollHeight && currentTouchY < lastTouchYRef.current) {
             e.preventDefault()
           }
+          
+          lastTouchYRef.current = currentTouchY
         }
       }
       
-      document.addEventListener('touchstart', preventOverscroll, { passive: false })
+      const handleTouchStart = (e: TouchEvent) => {
+        if (e.touches[0]) {
+          lastTouchYRef.current = e.touches[0].clientY
+        }
+        preventOverscroll(e)
+      }
+      
+      document.addEventListener('touchstart', handleTouchStart, { passive: false })
       document.addEventListener('touchmove', preventOverscroll, { passive: false })
       
       return () => {
-        document.removeEventListener('touchstart', preventOverscroll)
+        document.removeEventListener('touchstart', handleTouchStart)
         document.removeEventListener('touchmove', preventOverscroll)
       }
     }
@@ -78,21 +92,34 @@ function App() {
       ...((isMobile || isLowEnd || prefersReducedMotion) && { smooth: false }), // Disable smooth scroll
     })
 
+    let rafId: number | null = null
     function raf(time: number) {
       lenis.raf(time)
-      requestAnimationFrame(raf)
+      rafId = requestAnimationFrame(raf)
     }
 
-    requestAnimationFrame(raf)
+    rafId = requestAnimationFrame(raf)
 
     // Optimized GSAP animations for better performance
-    const sections = gsap.utils.toArray('.executive-section')
-    
-    sections.forEach((section, index: number) => {
-      // Skip animations on low-end devices or reduced motion preference
-      if (isLowEnd || prefersReducedMotion) {
-        gsap.set(section as Element, { opacity: 1, y: 0, scale: 1 })
-        return
+    try {
+      const sections = gsap.utils.toArray('.executive-section')
+      
+      if (sections && sections.length > 0) {
+        sections.forEach((section, index: number) => {
+          // Skip animations on low-end devices or reduced motion preference
+          if (isLowEnd || prefersReducedMotion) {
+            gsap.set(section as Element, { opacity: 1, y: 0, scale: 1 })
+            return
+          }
+
+          try {
+            const tl = gsap.timeline({
+              scrollTrigger: {
+                trigger: section as Element,
+                start: 'top 85%', // Earlier trigger for smoother experience
+                end: 'bottom 15%',
+                toggleActions: 'play none none reverse',
+                once: false, // Allow re-triggering
       }
 
       const tl = gsap.timeline({
