@@ -120,30 +120,34 @@ function App() {
                 end: 'bottom 15%',
                 toggleActions: 'play none none reverse',
                 once: false, // Allow re-triggering
+              }
+            })
+
+            // Smooth entrance animation without jumping
+            gsap.set(section as Element, { 
+              opacity: 0, 
+              y: 30, // Reduced movement
+              scale: 0.99, // Reduced scale
+            })
+
+            tl.to(section as Element, { 
+              opacity: 1, 
+              y: 0, 
+              scale: 1,
+              duration: 0.6, // Further reduced duration
+              ease: 'power2.out',
+              delay: index * 0.03 // Further reduced stagger delay
+            })
+          } catch (error) {
+            // Fallback: set section to visible if animation fails
+            console.warn('GSAP animation failed for section:', error)
+            gsap.set(section as Element, { opacity: 1, y: 0, scale: 1 })
+          }
+        })
       }
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section as Element,
-          start: 'top 85%', // Earlier trigger for smoother experience
-          end: 'bottom 15%',
-          toggleActions: 'play none none reverse',
-          once: false, // Allow re-triggering
-        }
-      })
-
-      // Smooth entrance animation without jumping
-      gsap.set(section as Element, { 
-        opacity: 0, 
-        y: 30, // Reduced movement
-        scale: 0.99, // Reduced scale
-      })
-
-      tl.to(section as Element, { 
-        opacity: 1, 
-        y: 0, 
-        scale: 1,
-        duration: 0.6, // Further reduced duration
+    } catch (error) {
+      console.warn('GSAP initialization failed:', error)
+    }
         ease: 'power2.out',
         delay: index * 0.03 // Further reduced stagger delay
       })
