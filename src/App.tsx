@@ -148,32 +148,46 @@ function App() {
     } catch (error) {
       console.warn('GSAP initialization failed:', error)
     }
-        ease: 'power2.out',
-        delay: index * 0.03 // Further reduced stagger delay
-      })
-    })
 
     // Smooth navigation scrolling
+    const handleNavClick = (e: Event) => {
+      e.preventDefault()
+      const link = e.currentTarget as HTMLAnchorElement
+      const targetId = link.getAttribute('href')?.slice(1)
+      if (targetId) {
+        const target = document.getElementById(targetId)
+        if (target) {
+          lenis.scrollTo(target, {
+            offset: -100, // Account for header
+            duration: 1.5, // Reduced duration
+          })
+        } else {
+          console.warn(`Navigation target not found: #${targetId}`)
+        }
+      }
+    }
+
     const navLinks = document.querySelectorAll('a[href^="#"]')
     navLinks.forEach(link => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault()
-        const targetId = (e.target as HTMLAnchorElement).getAttribute('href')?.slice(1)
-        if (targetId) {
-          const target = document.getElementById(targetId)
-          if (target) {
-            lenis.scrollTo(target, {
-              offset: -100, // Account for header
-              duration: 1.5, // Reduced duration
-            })
-          }
-        }
-      })
+      link.addEventListener('click', handleNavClick)
     })
 
     return () => {
+      // Cancel animation frame to prevent memory leaks
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId)
+        rafId = null
+      }
+      
+      // Cleanup Lenis
       lenis.destroy()
+      
+      // Cleanup ScrollTrigger
       ScrollTrigger.getAll().forEach(trigger => trigger.kill())
+      
+      // Cleanup navigation listeners
+      navLinks.forEach(link => {
+        link.removeEventListener('click', handleNavClick)
     }
   }, [])
 
