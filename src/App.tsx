@@ -188,6 +188,12 @@ function App() {
       // Cleanup navigation listeners
       navLinks.forEach(link => {
         link.removeEventListener('click', handleNavClick)
+      })
+      
+      // Restore body overflow
+      if (isMobile) {
+        document.body.style.overscrollBehaviorY = ''
+      }
     }
   }, [])
 
@@ -460,6 +466,39 @@ function App() {
       <Suspense fallback={null}>
         <BackgroundMusic />
       </Suspense>
+
+      {/* Structured Data for Projects */}
+      {typeof window !== 'undefined' && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'ItemList',
+              name: 'Featured Projects',
+              description: 'A collection of featured projects by Orv',
+              itemListElement: getFeaturedProjects().map((project, index) => ({
+                '@type': 'SoftwareApplication',
+                position: index + 1,
+                name: project.title,
+                description: project.description,
+                applicationCategory: project.category,
+                operatingSystem: 'Web',
+                offers: {
+                  '@type': 'Offer',
+                  price: '0',
+                  priceCurrency: 'USD'
+                },
+                ...(project.githubUrl && { codeRepository: project.githubUrl }),
+                ...(project.liveUrl && { url: project.liveUrl }),
+                ...(project.technologies && project.technologies.length > 0 && { 
+                  programmingLanguage: project.technologies 
+                })
+              }))
+            })
+          }}
+        />
+      )}
         </div>
       </ErrorBoundary>
     </Suspense>
