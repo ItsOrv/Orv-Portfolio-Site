@@ -1,21 +1,65 @@
-import { motion } from 'framer-motion'
-import { useState } from 'react'
-import { projects } from '../content'
+import { motion, AnimatePresence } from 'framer-motion'
+import { useState, useEffect } from 'react'
+import { projects as projectsContent } from '../content'
 import { getFeaturedProjects } from '../data/projects'
 import type { Project } from '../types/project'
-import { X, Github, Globe, Youtube, Users, Code, CheckCircle, Target } from 'lucide-react'
+import { X, Github, Globe, Youtube, Users, Code, CheckCircle, Target, Image as ImageIcon, ChevronLeft, ChevronRight } from 'lucide-react'
 
 const ProjectsSection = () => {
   const featuredProjects = getFeaturedProjects()
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
+  const [selectedScreenshotIndex, setSelectedScreenshotIndex] = useState(0)
 
   const toggleProjectDetails = (project: Project) => {
     if (selectedProject?.id === project.id) {
       // If same project is clicked, close it
       setSelectedProject(null)
+      setSelectedScreenshotIndex(0)
     } else {
       // Open new project details
       setSelectedProject(project)
+      setSelectedScreenshotIndex(0)
+    }
+  }
+
+  // Handle keyboard navigation
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!selectedProject) return
+
+      if (e.key === 'Escape') {
+        setSelectedProject(null)
+        setSelectedScreenshotIndex(0)
+      }
+
+      // Navigate screenshots with arrow keys
+      if (selectedProject.screenshots && selectedProject.screenshots.length > 0) {
+        if (e.key === 'ArrowLeft') {
+          setSelectedScreenshotIndex((prev) => 
+            prev > 0 ? prev - 1 : selectedProject.screenshots.length - 1
+          )
+        } else if (e.key === 'ArrowRight') {
+          setSelectedScreenshotIndex((prev) => 
+            prev < selectedProject.screenshots.length - 1 ? prev + 1 : 0
+          )
+        }
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [selectedProject])
+
+  // Extract YouTube video ID from URL
+  const getYouTubeEmbedUrl = (url: string | undefined): string | null => {
+    if (!url || typeof url !== 'string') return null
+    try {
+      const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/
+      const match = url.match(regExp)
+      return match && match[2] && match[2].length === 11 ? `https://www.youtube.com/embed/${match[2]}` : null
+    } catch (error) {
+      console.warn('Failed to parse YouTube URL:', error)
+      return null
     }
   }
 
@@ -29,14 +73,18 @@ const ProjectsSection = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="heading-section mb-8">{projects.heading}</h2>
+          <h2 className="heading-section mb-8">{projectsContent.heading}</h2>
           <p className="subheading-executive mx-auto">
-            {projects.subheading}
+            {projectsContent.subheading}
           </p>
         </motion.div>
 
         <div className="space-y-8">
-          {featuredProjects.map((project) => (
+          {featuredProjects.length === 0 ? (
+            <div className="premium-card text-center py-12">
+              <p className="text-slate-400">No featured projects available at the moment.</p>
+            </div>
+          ) : (
             <div
               key={project.id}
               className="project-showcase hover-lift-executive group cursor-pointer"
