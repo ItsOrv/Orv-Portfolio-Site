@@ -85,10 +85,21 @@ const ProjectsSection = () => {
               <p className="text-slate-400">No featured projects available at the moment.</p>
             </div>
           ) : (
+            featuredProjects.map((project) => (
             <div
               key={project.id}
               className="project-showcase hover-lift-executive group cursor-pointer"
               onClick={() => toggleProjectDetails(project)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  toggleProjectDetails(project)
+                }
+              }}
+              role="button"
+              tabIndex={0}
+              aria-label={`View details for ${project.title}`}
+              aria-expanded={selectedProject?.id === project.id}
             >
               <div className="premium-card-content">
                 {/* Project Header - Always Visible */}
@@ -98,9 +109,16 @@ const ProjectsSection = () => {
                   </h3>
                   <div className="flex items-center gap-2">
                     <span className={`badge-${project.status === 'completed' ? 'executive' : 'premium'}`}>
-                      {project.status.replace('-', ' ').toUpperCase()}
+                      {project.status ? project.status.replace('-', ' ').toUpperCase() : 'UNKNOWN'}
                     </span>
-                    <button className="text-slate-400 hover:text-white transition-colors">
+                    <button 
+                      className="text-slate-400 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        toggleProjectDetails(project)
+                      }}
+                      aria-label={selectedProject?.id === project.id ? 'Close project details' : 'Open project details'}
+                    >
                       {selectedProject?.id === project.id ? (
                         <X className="w-5 h-5" />
                       ) : (
@@ -117,17 +135,25 @@ const ProjectsSection = () => {
                 </p>
                 
                 <div className="flex flex-wrap gap-2 mb-6">
-                  {project.technologies.slice(0, 4).map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-3 py-1 bg-slate-800/50 text-slate-300 text-sm rounded-full"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                  {project.technologies.length > 4 && (
-                    <span className="px-3 py-1 bg-slate-700/50 text-slate-400 text-sm rounded-full">
-                      +{project.technologies.length - 4} more
+                  {project.technologies && project.technologies.length > 0 ? (
+                    <>
+                      {project.technologies.slice(0, 4).map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-3 py-1 bg-slate-800/50 text-slate-300 text-sm rounded-full"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                      {project.technologies.length > 4 && (
+                        <span className="px-3 py-1 bg-slate-700/50 text-slate-400 text-sm rounded-full">
+                          +{project.technologies.length - 4} more
+                        </span>
+                      )}
+                    </>
+                  ) : (
+                    <span className="px-3 py-1 bg-slate-800/50 text-slate-400 text-sm rounded-full">
+                      Technologies not specified
                     </span>
                   )}
                 </div>
@@ -160,13 +186,24 @@ const ProjectsSection = () => {
                           <Code className="w-5 h-5 text-blue-400" /> Technologies
                         </h4>
                         <div className="flex flex-wrap gap-2">
-                          {project.technologies.map((tech) => (
-                            <span key={tech} className="px-3 py-1 bg-slate-800/60 text-slate-200 text-sm rounded-full">
-                              {tech}
+                          {project.technologies && project.technologies.length > 0 ? (
+                            project.technologies.map((tech) => (
+                              <span key={tech} className="px-3 py-1 bg-slate-800/60 text-slate-200 text-sm rounded-full">
+                                {tech}
+                              </span>
+                            ))
+                          ) : (
+                            <span className="px-3 py-1 bg-slate-800/60 text-slate-400 text-sm rounded-full">
+                              Technologies not specified
                             </span>
-                          ))}
+                          )}
                         </div>
                       </div>
+
+                      {/* Screenshots Gallery */}
+                      {project.screenshots && project.screenshots.length > 0 && (
+                        <div>
+                          <h4 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
 
                       {/* Links */}
                       <div>
