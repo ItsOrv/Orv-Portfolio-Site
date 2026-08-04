@@ -204,6 +204,61 @@ const ProjectsSection = () => {
                       {project.screenshots && project.screenshots.length > 0 && (
                         <div>
                           <h4 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+                            <ImageIcon className="w-5 h-5 text-blue-400" /> Screenshots
+                          </h4>
+                          <div className="relative">
+                            <div className="relative overflow-hidden rounded-lg bg-slate-800/50 aspect-video">
+                              <AnimatePresence mode="wait">
+                                {project.screenshots[selectedScreenshotIndex] && (
+                                  <motion.img
+                                    key={selectedScreenshotIndex}
+                                    src={project.screenshots[selectedScreenshotIndex]}
+                                    alt={`${project.title} screenshot ${selectedScreenshotIndex + 1}`}
+                                    className="w-full h-full object-cover"
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    exit={{ opacity: 0 }}
+                                    transition={{ duration: 0.3 }}
+                                    onError={(e) => {
+                                      const target = e.target as HTMLImageElement
+                                      target.style.display = 'none'
+                                    }}
+                                  />
+                                )}
+                              </AnimatePresence>
+                              
+                              {project.screenshots.length > 1 && (
+                                <>
+                                  <button
+                                    onClick={() => setSelectedScreenshotIndex((prev) => 
+                                      prev > 0 ? prev - 1 : project.screenshots.length - 1
+                                    )}
+                                    className="absolute left-2 top-1/2 -translate-y-1/2 p-2 bg-slate-900/80 hover:bg-slate-800 rounded-full text-white transition-all focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                    aria-label="Previous screenshot"
+                                  >
+                                    <ChevronLeft className="w-5 h-5" />
+                                  </button>
+                                  <button
+                                    onClick={() => setSelectedScreenshotIndex((prev) => 
+                                      prev < project.screenshots.length - 1 ? prev + 1 : 0
+                                    )}
+                                    className="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-slate-900/80 hover:bg-slate-800 rounded-full text-white transition-all focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                    aria-label="Next screenshot"
+                                  >
+                                    <ChevronRight className="w-5 h-5" />
+                                  </button>
+                                  <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-2">
+                                    {project.screenshots.map((_, index) => (
+                                      <button
+                                        key={index}
+                                        onClick={() => setSelectedScreenshotIndex(index)}
+                                        className={`w-2 h-2 rounded-full transition-all focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                                          index === selectedScreenshotIndex
+                                            ? 'bg-blue-500 w-6'
+                                            : 'bg-slate-600 hover:bg-slate-500'
+                                        }`}
+                                        aria-label={`Go to screenshot ${index + 1}`}
+                                      />
 
                       {/* Links */}
                       <div>
