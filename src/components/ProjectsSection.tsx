@@ -259,23 +259,71 @@ const ProjectsSection = () => {
                                         }`}
                                         aria-label={`Go to screenshot ${index + 1}`}
                                       />
+                                    ))}
+                                  </div>
+                                </>
+                              )}
+                            </div>
+                            <p className="text-xs text-slate-500 mt-2 text-center">
+                              {selectedScreenshotIndex + 1} / {project.screenshots.length}
+                            </p>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Video Embed */}
+                      {project.videoUrl && getYouTubeEmbedUrl(project.videoUrl) && (
+                        <div>
+                          <h4 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+                            <Youtube className="w-5 h-5 text-red-400" /> Demo Video
+                          </h4>
+                          <div className="relative overflow-hidden rounded-lg bg-slate-800/50 aspect-video">
+                            <iframe
+                              src={getYouTubeEmbedUrl(project.videoUrl) || ''}
+                              title={`${project.title} demo video`}
+                              className="w-full h-full"
+                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                              allowFullScreen
+                              loading="lazy"
+                            />
+                          </div>
+                        </div>
+                      )}
 
                       {/* Links */}
                       <div>
                         <h4 className="text-lg font-semibold text-white mb-3">Links</h4>
                         <div className="flex flex-wrap gap-3">
                           {project.githubUrl && (
-                            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-executive-sm flex items-center gap-2">
+                            <a 
+                              href={project.githubUrl} 
+                              target="_blank" 
+                              rel="noopener noreferrer" 
+                              className="btn-executive-sm flex items-center gap-2"
+                              aria-label={`View ${project.title} on GitHub`}
+                            >
                               <Github className="w-4 h-4" /> GitHub
                             </a>
                           )}
                           {project.liveUrl && (
-                            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-executive-sm flex items-center gap-2">
+                            <a 
+                              href={project.liveUrl} 
+                              target="_blank" 
+                              rel="noopener noreferrer" 
+                              className="btn-executive-sm flex items-center gap-2"
+                              aria-label={`View live demo of ${project.title}`}
+                            >
                               <Globe className="w-4 h-4" /> Live Demo
                             </a>
                           )}
-                          {project.videoUrl && (
-                            <a href={project.videoUrl} target="_blank" rel="noopener noreferrer" className="btn-executive-sm flex items-center gap-2">
+                          {project.videoUrl && !getYouTubeEmbedUrl(project.videoUrl) && (
+                            <a 
+                              href={project.videoUrl} 
+                              target="_blank" 
+                              rel="noopener noreferrer" 
+                              className="btn-executive-sm flex items-center gap-2"
+                              aria-label={`Watch demo video of ${project.title}`}
+                            >
                               <Youtube className="w-4 h-4" /> Demo Video
                             </a>
                           )}
@@ -348,7 +396,8 @@ const ProjectsSection = () => {
                 )}
               </div>
             </div>
-          ))}
+            ))
+          )}
         </div>
       </div>
 
