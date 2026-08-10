@@ -1,5 +1,3 @@
-// src/content.ts
-
 const content = {
   profile: {
     name: 'Orv',
@@ -67,69 +65,6 @@ const content = {
     ],
     heading: 'Featured Projects',
     subheading: 'A collection of my latest work and experiments',
-    list: [
-      // --- Real, professional projects ---
-      {
-        title: 'Telegram Panel',
-        description: 'Comprehensive tool to manage multiple Telegram accounts, monitor groups/channels for keywords, and automatically forward messages to designated channels.',
-        tech: ['Python', 'Telethon', 'Telegram API', 'Automation'],
-        status: 'Live',
-      },
-      {
-        title: 'Telegram Chain Store',
-        description: 'Versatile Telegram bot designed for seamless e-commerce experiences. Handle transactions directly through Telegram.',
-        tech: ['Python', 'Telegram Bot', 'E-commerce', 'Payment Integration'],
-        status: 'Live',
-      },
-      {
-        title: 'AI PDF Translate',
-        description: 'AI-powered PDF translation tool using advanced machine learning techniques.',
-        tech: ['Python', 'AI/ML', 'PDF Processing', 'Translation'],
-        status: 'Live',
-      },
-      {
-        title: 'Orv Telegram Proxy',
-        description: 'Telegram proxy grabber script for enhanced connectivity and security.',
-        tech: ['Python', 'Proxy Management', 'Telegram', 'Networking'],
-        status: 'Live',
-      },
-      {
-        title: 'AI Shop Assistant',
-        description: 'Intelligent shopping assistant powered by artificial intelligence.',
-        tech: ['Python', 'AI/ML', 'E-commerce', 'Chatbot'],
-        status: 'Live',
-      },
-      {
-        title: 'offline-chat',
-        description: 'A privacy-focused, peer-to-peer chat platform for secure and decentralized communication.',
-        tech: ['JavaScript', 'WebRTC', 'Node.js', 'Security'],
-        status: 'Live',
-      },
-      {
-        title: 'Molecular Docking Journey',
-        description: 'Scientific computing project focused on molecular docking and bioinformatics.',
-        tech: ['Python', 'Jupyter Notebook', 'Bioinformatics', 'Scientific Computing'],
-        status: 'Live',
-      },
-      // --- Fake, large, professional-sounding projects ---
-      {
-        title: 'Sentinel AI Threat Detection',
-        description: 'Enterprise-grade AI system for real-time threat detection, anomaly analysis, and automated incident response in large-scale networks.',
-        tech: ['Python', 'TensorFlow', 'PyTorch', 'Docker', 'Kubernetes', 'Cybersecurity'],
-        status: 'Live',
-      },
-      {
-        title: 'OrvCloud Automation Suite',
-        description: 'A robust cloud automation platform enabling seamless CI/CD, infrastructure as code, and smart resource scaling for modern DevOps teams.',
-        tech: ['TypeScript', 'React', 'Node.js', 'AWS', 'Terraform', 'CI/CD'],
-        status: 'Live',
-      },
-      {
-        title: 'NeuroVision OCR',
-        description: 'Advanced AI-powered OCR engine for extracting structured data from complex documents and images, with support for multiple languages.',
-        tech: ['Python', 'OpenCV', 'Tesseract', 'Deep Learning', 'FastAPI'],
-        status: 'Live',
-      },
       {
         title: 'Quantum Secure Messenger',
         description: 'Next-gen encrypted messenger leveraging quantum-resistant algorithms for ultra-secure business and personal communication.',
