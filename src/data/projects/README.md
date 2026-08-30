@@ -1,10 +1,3 @@
-# Project Management System
-
-This directory contains all project data for the portfolio website. Each project is defined in its own TypeScript file following a consistent structure.
-
-## Adding a New Project
-
-To add a new project to the portfolio:
 
 ### 1. Create a new project file
 
