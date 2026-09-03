@@ -1,14 +1,3 @@
-import { render, screen } from '@testing-library/react'
-import React from 'react'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
-import App from '../App'
-
-// Mock GSAP
-vi.mock('gsap', () => ({
-  gsap: {
-    registerPlugin: vi.fn(),
-    utils: {
-      toArray: vi.fn(() => []),
     },
     set: vi.fn(),
     timeline: vi.fn(() => ({
