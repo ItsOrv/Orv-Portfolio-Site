@@ -51,3 +51,50 @@ Once created, place the image in the `public/` folder:
 ```
 public/
   └── og-image.jpg  (or og-image.png)
+```
+
+## Verification
+
+After adding the image, verify it works:
+
+1. **Facebook Debugger:**
+   - https://developers.facebook.com/tools/debug/
+   - Enter your URL and click "Scrape Again"
+
+2. **Twitter Card Validator:**
+   - https://cards-dev.twitter.com/validator
+
+3. **LinkedIn Post Inspector:**
+   - https://www.linkedin.com/post-inspector/
+
+## Quick Template (Canva)
+
+1. Create new design: 1200 x 630px
+2. Background: Dark gradient (slate-950 to blue-600)
+3. Add text:
+   - Title: "ORV" (large, bold, white)
+   - Subtitle: "Full-Stack Developer" (medium, slate-300)
+   - Tagline: "Cybersecurity • AI • Telegram Bots" (small, slate-400)
+4. Add decorative elements (optional):
+   - Terminal window frame
+   - Code brackets {}
+   - Gradient lines
+5. Export as JPG (high quality, optimized)
+
+## Example Design
+
+```
+┌─────────────────────────────────────────┐
+│                                         │
+│         [Terminal Window Frame]         │
+│                                         │
+│              ORV                        │
+│      Full-Stack Developer               │
+│                                         │
+│  Cybersecurity • AI • Telegram Bots    │
+│                                         │
+│         [Decorative Elements]            │
+│                                         │
+└─────────────────────────────────────────┘
+```
+
