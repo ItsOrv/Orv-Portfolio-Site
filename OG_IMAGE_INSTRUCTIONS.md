@@ -98,3 +98,14 @@ After adding the image, verify it works:
 └─────────────────────────────────────────┘
 ```
 
+## Current Status
+
+⚠️ **OG Image Missing**
+- File referenced in `index.html` but not created
+- Social sharing will work but without preview image
+- **Action Required:** Create and add `og-image.jpg` to `public/` folder
+
+---
+
+**Note:** The image is already referenced in `index.html` at lines 24 and 33. Once you create the image, it will automatically be used for social sharing.
+
