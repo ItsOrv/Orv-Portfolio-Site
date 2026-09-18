@@ -1,10 +1,14 @@
-import { useEffect, useRef, Suspense, lazy } from 'react'
-import Lenis from 'lenis'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { useRef, Suspense, lazy, useState, useMemo } from 'react'
+import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { hero, about, skills, projects, contact, footer } from './content'
-import { getFeaturedProjects } from './data/projects'
+import { useLenisScroll } from './hooks/useLenisScroll'
+import { useGSAPAnimations } from './hooks/useGSAPAnimations'
+import { useMobileOverscroll } from './hooks/useMobileOverscroll'
+import { TerminalHeader } from './components/TerminalHeader'
+import { StructuredData } from './components/StructuredData'
+import { A11yAnnouncer } from './components/A11yAnnouncer'
 
 const AboutSection = lazy(() => import('./components/AboutSection'))
 const SkillsSection = lazy(() => import('./components/SkillsSection'))
@@ -18,40 +22,24 @@ gsap.registerPlugin(ScrollTrigger)
 
 function App() {
   const containerRef = useRef<HTMLDivElement>(null)
-  const lastTouchYRef = useRef<number>(0)
   const { scrollYProgress } = useScroll()
+  const [progressPercent, setProgressPercent] = useState(0)
   
   const progressWidth = useTransform(scrollYProgress, [0, 1], ['0%', '100%'])
   const headerOpacity = useTransform(scrollYProgress, [0, 0.1], [0, 1])
 
-  useEffect(() => {
-    // Check if we're in browser environment
+  // Update progress value for accessibility
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    setProgressPercent(Math.round(latest * 100))
+  })
+
+  // Detect device capabilities
+  const deviceInfo = useMemo(() => {
     if (typeof window === 'undefined' || typeof navigator === 'undefined') {
-      return
-    }
-
-    // Detect mobile device and performance mode
-    const isMobile = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(navigator.userAgent)
-    const isLowEnd = navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-    // Prevent overscroll and bounce effects on mobile
-    if (isMobile) {
-      // Prevent pull-to-refresh
-      document.body.style.overscrollBehaviorY = 'contain'
-      
-      // Prevent overscroll bounce
-      const preventOverscroll = (e: TouchEvent) => {
-        const target = e.target as Element
-        const scrollableParent = target.closest('[data-scrollable]') || document.body
-        
-        if (scrollableParent === document.body) {
-          const scrollTop = document.documentElement.scrollTop || document.body.scrollTop
-          const scrollHeight = document.documentElement.scrollHeight || document.body.scrollHeight
-          const clientHeight = document.documentElement.clientHeight || window.innerHeight
-          const currentTouchY = e.touches[0]?.clientY || 0
-          
-          // Prevent overscroll at top (scrolling up when already at top)
+      return {
+        isMobile: false,
+        isLowEnd: false,
+        prefersReducedMotion: false,
           if (scrollTop <= 0 && currentTouchY > lastTouchYRef.current) {
             e.preventDefault()
           }
