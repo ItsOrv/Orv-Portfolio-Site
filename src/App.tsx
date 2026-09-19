@@ -40,53 +40,6 @@ function App() {
         isMobile: false,
         isLowEnd: false,
         prefersReducedMotion: false,
-          if (scrollTop <= 0 && currentTouchY > lastTouchYRef.current) {
-            e.preventDefault()
-          }
-          
-          // Prevent overscroll at bottom (scrolling down when already at bottom)
-          if (scrollTop + clientHeight >= scrollHeight && currentTouchY < lastTouchYRef.current) {
-            e.preventDefault()
-          }
-          
-          lastTouchYRef.current = currentTouchY
-        }
-      }
-      
-      const handleTouchStart = (e: TouchEvent) => {
-        if (e.touches[0]) {
-          lastTouchYRef.current = e.touches[0].clientY
-        }
-        preventOverscroll(e)
-      }
-      
-      document.addEventListener('touchstart', handleTouchStart, { passive: false })
-      document.addEventListener('touchmove', preventOverscroll, { passive: false })
-      
-      return () => {
-        document.removeEventListener('touchstart', handleTouchStart)
-        document.removeEventListener('touchmove', preventOverscroll)
-      }
-    }
-    // Initialize optimized smooth scroll
-    const lenis = new Lenis({
-      duration: 1.2, // Reduced duration for better performance
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -8 * t)), // Simplified easing
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: !isMobile && !isLowEnd && !prefersReducedMotion, // Disable on mobile/low-end/reduced motion
-      wheelMultiplier: isLowEnd ? 0.6 : 0.8, // Further reduced for low-end devices
-      touchMultiplier: isLowEnd ? 1.2 : 1.5, // Further reduced for low-end devices
-      ...((isMobile || isLowEnd || prefersReducedMotion) && { smooth: false }), // Disable smooth scroll
-    })
-
-    let rafId: number | null = null
-    function raf(time: number) {
-      lenis.raf(time)
-      rafId = requestAnimationFrame(raf)
-    }
-
-    rafId = requestAnimationFrame(raf)
 
     // Optimized GSAP animations for better performance
     try {
