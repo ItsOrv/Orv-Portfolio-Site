@@ -40,57 +40,18 @@ function App() {
         isMobile: false,
         isLowEnd: false,
         prefersReducedMotion: false,
-      console.warn('GSAP initialization failed:', error)
-    }
-
-    // Smooth navigation scrolling
-    const handleNavClick = (e: Event) => {
-      e.preventDefault()
-      const link = e.currentTarget as HTMLAnchorElement
-      const targetId = link.getAttribute('href')?.slice(1)
-      if (targetId) {
-        const target = document.getElementById(targetId)
-        if (target) {
-          lenis.scrollTo(target, {
-            offset: -100, // Account for header
-            duration: 1.5, // Reduced duration
-          })
-        } else {
-          console.warn(`Navigation target not found: #${targetId}`)
-        }
       }
     }
 
-    const navLinks = document.querySelectorAll('a[href^="#"]')
-    navLinks.forEach(link => {
-      link.addEventListener('click', handleNavClick)
-    })
+    const isMobile = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(navigator.userAgent)
+    const isLowEnd = navigator.hardwareConcurrency ? navigator.hardwareConcurrency < 4 : false
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    return () => {
-      // Cancel animation frame to prevent memory leaks
-      if (rafId !== null) {
-        cancelAnimationFrame(rafId)
-        rafId = null
-      }
-      
-      // Cleanup Lenis
-      lenis.destroy()
-      
-      // Cleanup ScrollTrigger
-      ScrollTrigger.getAll().forEach(trigger => trigger.kill())
-      
-      // Cleanup navigation listeners
-      navLinks.forEach(link => {
-        link.removeEventListener('click', handleNavClick)
-      })
-      
-      // Restore body overflow
-      if (isMobile) {
-        document.body.style.overscrollBehaviorY = ''
-      }
-    }
+    return { isMobile, isLowEnd, prefersReducedMotion }
   }, [])
 
+  // Initialize custom hooks
+  useLenisScroll(deviceInfo)
   return (
     <Suspense fallback={<div className="min-h-screen bg-slate-950 flex items-center justify-center"><div className="premium-card animate-pulse h-64 w-64" /></div>}>
       <ErrorBoundary>
