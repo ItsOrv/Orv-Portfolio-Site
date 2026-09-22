@@ -52,47 +52,32 @@ function App() {
 
   // Initialize custom hooks
   useLenisScroll(deviceInfo)
+  useGSAPAnimations({
+    isLowEnd: deviceInfo.isLowEnd,
+    prefersReducedMotion: deviceInfo.prefersReducedMotion,
+  })
+  useMobileOverscroll(deviceInfo.isMobile)
+
   return (
-    <Suspense fallback={<div className="min-h-screen bg-slate-950 flex items-center justify-center"><div className="premium-card animate-pulse h-64 w-64" /></div>}>
+    <Suspense fallback={
+      <div className="min-h-screen bg-slate-950 flex items-center justify-center">
+        <div className="premium-card animate-pulse h-64 w-64" />
+      </div>
+    }>
       <ErrorBoundary>
         <div ref={containerRef} className="relative overflow-hidden">
-      {/* Clean static background */}
-      <div className="fixed inset-0 bg-slate-950" />
+          {/* Clean static background */}
+          <div className="fixed inset-0 bg-slate-950" />
 
-      {/* Executive Navigation Header */}
-      <motion.header 
-        style={{ opacity: headerOpacity }}
-        className="nav-executive"
-        role="banner"
-        aria-label="Main navigation"
-      >
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" aria-hidden="true" />
-              <span className="font-mono text-sm text-slate-400">Orv.dev</span>
-            </div>
-            <nav className="hidden lg:flex items-center space-x-8" role="navigation" aria-label="Main menu">
-              {['About', 'Skills', 'Projects', 'Contact'].map((item) => (
-                <a
-                  key={item}
-                  href={`#${item.toLowerCase()}`}
-                  className="text-sm font-medium text-slate-400 hover:text-slate-200 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-slate-950 rounded"
-                  aria-label={`Navigate to ${item} section`}
-                >
-                  {item}
-                </a>
-              ))}
-            </nav>
-            
-            {/* Mobile Menu */}
-            <Suspense fallback={null}>
-              <MobileMenu />
-            </Suspense>
-          </div>
-        </div>
-      </motion.header>
-
+          {/* Executive Navigation Header */}
+          <motion.header 
+            style={{ opacity: headerOpacity }}
+            className="nav-executive"
+            role="banner"
+            aria-label="Main navigation"
+          >
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
+              <div className="flex items-center justify-between">
       {/* Executive Progress Indicator */}
       <div 
         className="fixed top-0 left-0 right-0 h-1 bg-slate-900/50 z-50 backdrop-blur-xl"
