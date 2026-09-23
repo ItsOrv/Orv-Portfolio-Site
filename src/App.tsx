@@ -78,53 +78,6 @@ function App() {
           >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
               <div className="flex items-center justify-between">
-      {/* Executive Progress Indicator */}
-      <div 
-        className="fixed top-0 left-0 right-0 h-1 bg-slate-900/50 z-50 backdrop-blur-xl"
-        role="progressbar"
-        aria-label="Page scroll progress"
-        aria-valuenow={0}
-        aria-valuemin={0}
-        aria-valuemax={100}
-      >
-        <motion.div
-          className="h-full bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 shadow-glow-blue"
-          style={{ width: progressWidth }}
-        />
-      </div>
-
-      {/* Main Executive Content */}
-      <main className="relative z-10">
-        {/* Hero Section - Massive ORV Title */}
-        <section 
-          className="executive-section min-h-[100dvh] flex items-center justify-center relative"
-          aria-label="Hero section"
-        >
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-slate-950/20 to-slate-950" />
-          <div className="relative z-10 text-center space-y-12 px-4 sm:px-6 lg:px-8">
-            {/* Giant ORV Logo */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-16"
-            >
-              <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[12rem] 2xl:text-[14rem] font-black tracking-tighter leading-none
-                           bg-gradient-to-br from-slate-100 via-blue-200 to-indigo-300 bg-clip-text text-transparent
-                           drop-shadow-2xl">
-                {hero.title}
-              </h1>
-              <div className="w-32 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto mt-8 rounded-full" />
-            </motion.div>
-            
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-6
-                           bg-gradient-to-r from-slate-300 to-slate-500 bg-clip-text text-transparent">
-                {hero.subtitle}
               </h2>
               <p className="text-xl md:text-2xl font-medium text-slate-400 leading-relaxed max-w-4xl mx-auto">
                 {hero.description}
