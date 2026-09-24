@@ -78,55 +78,8 @@ function App() {
           >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
               <div className="flex items-center justify-between">
-              </h2>
-              <p className="text-xl md:text-2xl font-medium text-slate-400 leading-relaxed max-w-4xl mx-auto">
-                {hero.description}
-              </p>
-            </motion.div>
-            
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-6"
-            >
-              <a 
-                href="#projects" 
-                className="btn-executive group min-h-[48px] min-w-[140px]"
-                aria-label="View my work and projects"
-              >
-                <span className="relative z-10">{hero.ctaWork}</span>
-              </a>
-              <a 
-                href="#contact" 
-                className="btn-secondary-exec min-h-[48px] min-w-[140px]"
-                aria-label="Get in touch and contact me"
-              >
-                {hero.ctaContact}
-              </a>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 1.1 }}
-              className="flex items-center justify-center gap-6 pt-8"
-            >
-              <div className="status-online" />
-              <span className="text-sm text-slate-400 font-mono">
-                {hero.status}
-              </span>
-            </motion.div>
-          </div>
-        </section>
-        {/* About Section with Terminal Header */}
-        <section id="about" className="executive-section min-h-[100dvh] py-16 md:py-24 lg:py-32">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-            {/* Terminal Header with macOS buttons */}
-            <div className="executive-terminal mb-16 p-0 bg-transparent border-none shadow-none">
-              <div className="terminal-bar flex items-center justify-between px-4 py-2 bg-slate-800/80 border-b border-slate-700/50 rounded-t-2xl">
                 <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 bg-red-500 rounded-full hover:bg-red-400 transition-colors cursor-pointer" />
+                  <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" aria-hidden="true" />
                   <div className="w-3 h-3 bg-yellow-500 rounded-full hover:bg-yellow-400 transition-colors cursor-pointer" />
                   <div className="w-3 h-3 bg-green-500 rounded-full hover:bg-green-400 transition-colors cursor-pointer" />
                 </div>
