@@ -80,37 +80,55 @@ function App() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2">
                   <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" aria-hidden="true" />
-                  <div className="w-3 h-3 bg-yellow-500 rounded-full hover:bg-yellow-400 transition-colors cursor-pointer" />
-                  <div className="w-3 h-3 bg-green-500 rounded-full hover:bg-green-400 transition-colors cursor-pointer" />
+                  <span className="font-mono text-sm text-slate-400">Orv.dev</span>
                 </div>
-                <div className="text-xs text-slate-400 font-mono">{about.terminalName}</div>
-              </div>
-              <div className="executive-terminal-content rounded-b-2xl bg-slate-900/80 p-6">
-                {about.terminalCommands.map((cmd, idx) => (
-                  <div key={idx} className="flex items-center space-x-2 mb-4 last:mb-0">
-                    <span className="text-emerald-400">{cmd.prompt}</span>
-                    <span className="text-slate-300">{cmd.command}</span>
-                    {cmd.blink && <span className="w-2 h-5 bg-emerald-400 animate-blink ml-1"></span>}
-                  </div>
-                ))}
+                <nav className="hidden lg:flex items-center space-x-8" role="navigation" aria-label="Main menu">
+                  {['About', 'Skills', 'Projects', 'Contact'].map((item) => (
+                    <a
+                      key={item}
+                      href={`#${item.toLowerCase()}`}
+                      className="text-sm font-medium text-slate-400 hover:text-slate-200 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-slate-950 rounded"
+                      aria-label={`Navigate to ${item} section`}
+                    >
+                      {item}
+                    </a>
+                  ))}
+                </nav>
+                
+                {/* Mobile Menu */}
+                <Suspense fallback={null}>
+                  <MobileMenu />
+                </Suspense>
               </div>
             </div>
-            <Suspense fallback={<div className="premium-card animate-pulse h-64" />}>
-              <AboutSection />
-            </Suspense>
-          </div>
-        </section>
-        {/* Skills Section with Terminal Header */}
-        <section id="skills" className="executive-section min-h-[100dvh] py-16 md:py-24 lg:py-32 relative">
-          <div className="parallax-executive absolute inset-0 bg-gradient-to-b from-slate-900/20 to-transparent" />
-          <div className="container mx-auto px-6 max-w-7xl relative z-10">
-            {/* Terminal Header with macOS buttons */}
-            <div className="executive-terminal mb-16 p-0 bg-transparent border-none shadow-none">
-              <div className="terminal-bar flex items-center justify-between px-4 py-2 bg-slate-800/80 border-b border-slate-700/50 rounded-t-2xl">
-                <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 bg-red-500 rounded-full hover:bg-red-400 transition-colors cursor-pointer" />
-                  <div className="w-3 h-3 bg-yellow-500 rounded-full hover:bg-yellow-400 transition-colors cursor-pointer" />
-                  <div className="w-3 h-3 bg-green-500 rounded-full hover:bg-green-400 transition-colors cursor-pointer" />
+          </motion.header>
+
+          {/* Executive Progress Indicator */}
+          <motion.div 
+            className="fixed top-0 left-0 right-0 h-1 bg-slate-900/50 z-50 backdrop-blur-xl"
+            role="progressbar"
+            aria-label="Page scroll progress"
+            aria-valuenow={progressPercent}
+            aria-valuemin={0}
+            aria-valuemax={100}
+          >
+            <motion.div
+              className="h-full bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 shadow-glow-blue"
+              style={{ width: progressWidth }}
+            />
+          </motion.div>
+
+          {/* Skip to main content link for accessibility */}
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-lg"
+          >
+            Skip to main content
+          </a>
+
+          {/* Main Executive Content */}
+          <main id="main-content" className="relative z-10" role="main">
+            {/* Hero Section - Massive ORV Title */}
                 </div>
                 <div className="text-xs text-slate-400 font-mono">{skills.terminalName}</div>
               </div>
