@@ -176,6 +176,53 @@ function App() {
                     aria-label="View my work and projects"
                   >
                     <span className="relative z-10">{hero.ctaWork}</span>
+                  </a>
+                  <a 
+                    href="#contact" 
+                    className="btn-secondary-exec min-h-[48px] min-w-[140px]"
+                    aria-label="Get in touch and contact me"
+                  >
+                    {hero.ctaContact}
+                  </a>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 1, delay: 1.1 }}
+                  className="flex items-center justify-center gap-6 pt-8"
+                >
+                  <div className="status-online" aria-hidden="true" />
+                  <span className="text-sm text-slate-400 font-mono">
+                    {hero.status}
+                  </span>
+                </motion.div>
+              </div>
+            </section>
+
+            {/* About Section with Terminal Header */}
+            <section id="about" className="executive-section min-h-[100dvh] py-16 md:py-24 lg:py-32">
+              <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+                <TerminalHeader name={about.terminalName} commands={about.terminalCommands} />
+                <Suspense fallback={<div className="premium-card animate-pulse h-64" />}>
+                  <AboutSection />
+                </Suspense>
+              </div>
+            </section>
+
+            {/* Skills Section with Terminal Header */}
+            <section id="skills" className="executive-section min-h-[100dvh] py-16 md:py-24 lg:py-32 relative">
+              <div className="parallax-executive absolute inset-0 bg-gradient-to-b from-slate-900/20 to-transparent" />
+              <div className="container mx-auto px-6 max-w-7xl relative z-10">
+                <TerminalHeader name={skills.terminalName} commands={skills.terminalCommands} />
+                <Suspense fallback={<div className="premium-card animate-pulse h-64" />}>
+                  <SkillsSection />
+                </Suspense>
+              </div>
+            </section>
+
+            {/* Projects Section with Terminal Header */}
+            <section id="projects" className="executive-section min-h-[100dvh] py-16 md:py-24 lg:py-32">
                 </div>
                 <div className="text-xs text-slate-400 font-mono">{skills.terminalName}</div>
               </div>
