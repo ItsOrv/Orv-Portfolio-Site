@@ -223,19 +223,46 @@ function App() {
 
             {/* Projects Section with Terminal Header */}
             <section id="projects" className="executive-section min-h-[100dvh] py-16 md:py-24 lg:py-32">
-                </div>
-                <div className="text-xs text-slate-400 font-mono">{skills.terminalName}</div>
+              <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+                <TerminalHeader name={projects.terminalName} commands={projects.terminalCommands} />
+                <Suspense fallback={<div className="premium-card animate-pulse h-64" />}>
+                  <ProjectsSection />
+                </Suspense>
               </div>
-              <div className="executive-terminal-content rounded-b-2xl bg-slate-900/80 p-6">
-                {skills.terminalCommands.map((cmd, idx) => (
-                  <div key={idx} className="flex items-center space-x-2 mb-4 last:mb-0">
-                    <span className="text-emerald-400">{cmd.prompt}</span>
-                    <span className="text-slate-300">{cmd.command}</span>
-                    {cmd.blink && <span className="w-2 h-5 bg-emerald-400 animate-blink ml-1"></span>}
+            </section>
+
+            {/* Contact Section with Terminal Header */}
+            <section id="contact" className="executive-section min-h-[100dvh] py-16 md:py-24 lg:py-32 relative">
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent" />
+              <div className="container mx-auto px-6 max-w-7xl relative z-10">
+                <TerminalHeader name={contact.terminalName} commands={contact.terminalCommands} />
+                <Suspense fallback={<div className="premium-card animate-pulse h-64" />}>
+                  <ContactSection />
+                </Suspense>
+              </div>
+            </section>
+
+            {/* Extended Footer Section - Full Height */}
+            <section className="executive-section min-h-[100dvh] py-16 md:py-24 lg:py-32 bg-slate-950 border-t border-slate-800/50 flex items-center justify-center">
+              <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div className="space-y-8">
+                  <div className="flex items-center justify-center gap-2">
+                    <div className="w-3 h-3 bg-emerald-400 rounded-full animate-pulse" aria-hidden="true" />
+                    <span className="font-mono text-slate-300 text-lg">{footer.status}</span>
                   </div>
-                ))}
+                  <p className="text-slate-400 text-base max-w-2xl mx-auto leading-relaxed">
+                    {footer.copyright}<br/>
+                    {footer.tech}
+                  </p>
+                  <div className="flex items-center justify-center gap-6 pt-8">
+                    <div className="w-16 h-px bg-gradient-to-r from-transparent via-slate-600 to-transparent" />
+                    <span className="text-slate-500 text-sm font-mono">{footer.eof}</span>
+                    <div className="w-16 h-px bg-gradient-to-r from-transparent via-slate-600 to-transparent" />
+                  </div>
+                </div>
               </div>
-            </div>
+            </section>
+          </main>
             <Suspense fallback={<div className="premium-card animate-pulse h-64" />}>
               <SkillsSection />
             </Suspense>
