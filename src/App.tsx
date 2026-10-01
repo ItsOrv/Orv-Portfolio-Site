@@ -274,31 +274,6 @@ function App() {
           
           {/* Accessibility Announcer for screen readers */}
           <A11yAnnouncer />
-              '@type': 'ItemList',
-              name: 'Featured Projects',
-              description: 'A collection of featured projects by Orv',
-              itemListElement: getFeaturedProjects().map((project, index) => ({
-                '@type': 'SoftwareApplication',
-                position: index + 1,
-                name: project.title,
-                description: project.description,
-                applicationCategory: project.category,
-                operatingSystem: 'Web',
-                offers: {
-                  '@type': 'Offer',
-                  price: '0',
-                  priceCurrency: 'USD'
-                },
-                ...(project.githubUrl && { codeRepository: project.githubUrl }),
-                ...(project.liveUrl && { url: project.liveUrl }),
-                ...(project.technologies && project.technologies.length > 0 && { 
-                  programmingLanguage: project.technologies 
-                })
-              }))
-            })
-          }}
-        />
-      )}
         </div>
       </ErrorBoundary>
     </Suspense>
