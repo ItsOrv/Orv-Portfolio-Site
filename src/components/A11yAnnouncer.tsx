@@ -20,3 +20,22 @@ export const A11yAnnouncer = () => {
         }, 1000)
       }
     }
+
+    window.addEventListener('a11y-announce', handleAnnounce as EventListener)
+
+    return () => {
+      window.removeEventListener('a11y-announce', handleAnnounce as EventListener)
+    }
+  }, [])
+
+  return (
+    <div
+      ref={announcerRef}
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      className="sr-only"
+    />
+  )
+}
+
