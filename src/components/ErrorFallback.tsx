@@ -68,3 +68,27 @@ export const ErrorFallback = memo<ErrorFallbackProps>(({
                 aria-label="Go to home page"
               >
                 <Home className="w-4 h-4" />
+                Go Home
+              </button>
+            )}
+          </div>
+          
+          {import.meta.env.DEV && error && (
+            <details className="mt-6 text-left">
+              <summary className="text-sm text-slate-500 cursor-pointer hover:text-slate-400">
+                Error Details (Development)
+              </summary>
+              <pre className="mt-2 text-xs text-red-400 bg-slate-900/50 p-3 rounded overflow-auto max-h-48">
+                {error.toString()}
+                {error.stack && `\n\n${error.stack}`}
+              </pre>
+            </details>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+})
+
+ErrorFallback.displayName = 'ErrorFallback'
+
