@@ -68,3 +68,18 @@ export const LazyImage = memo<LazyImageProps>(({
         } ${hasError ? 'hidden' : ''}`}
         loading="lazy"
         decoding="async"
+      />
+      {!isLoaded && !hasError && (
+        <div className="absolute inset-0 bg-slate-800/50 animate-pulse" aria-hidden="true" />
+      )}
+      {hasError && (
+        <div className="absolute inset-0 flex items-center justify-center bg-slate-800/50">
+          <span className="text-slate-500 text-sm">Failed to load image</span>
+        </div>
+      )}
+    </div>
+  )
+})
+
+LazyImage.displayName = 'LazyImage'
+
