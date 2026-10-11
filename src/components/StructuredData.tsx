@@ -56,3 +56,9 @@ export const StructuredData = () => {
       if (scriptToRemove) {
         scriptToRemove.remove()
       }
+    }
+  }, [])
+
+  return null
+}
+
