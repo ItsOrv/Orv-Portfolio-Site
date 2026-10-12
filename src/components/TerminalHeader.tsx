@@ -39,3 +39,13 @@ export const TerminalHeader = memo<TerminalHeaderProps>(({ name, commands }) => 
                 aria-label="Cursor"
                 role="presentation"
               />
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+})
+
+TerminalHeader.displayName = 'TerminalHeader'
+
