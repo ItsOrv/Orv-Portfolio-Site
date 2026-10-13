@@ -11,3 +11,13 @@ describe('AboutSection', () => {
   it('displays background and focus sections', () => {
     render(<AboutSection />)
     expect(screen.getByText(/Background/i)).toBeInTheDocument()
+    expect(screen.getByText(/Focus/i)).toBeInTheDocument()
+  })
+
+  it('has proper semantic structure', () => {
+    const { container } = render(<AboutSection />)
+    const headings = container.querySelectorAll('h2, h3')
+    expect(headings.length).toBeGreaterThan(0)
+  })
+})
+
