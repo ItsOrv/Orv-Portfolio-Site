@@ -55,3 +55,5 @@ describe('ErrorBoundary', () => {
     )
     expect(screen.getByLabelText(/try again/i)).toBeInTheDocument()
   })
+})
+
