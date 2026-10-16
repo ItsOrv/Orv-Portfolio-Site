@@ -43,3 +43,50 @@ describe('LazyImage', () => {
         disconnect: mockDisconnect,
       }
     })
+
+    render(<LazyImage src="/test.jpg" alt="Test" />)
+
+    // Simulate intersection
+    const mockEntry = {
+      isIntersecting: true,
+      target: document.createElement('img'),
+      boundingClientRect: {} as DOMRectReadOnly,
+      intersectionRatio: 1,
+      intersectionRect: {} as DOMRectReadOnly,
+      rootBounds: null,
+      time: 0,
+    } as IntersectionObserverEntry
+
+    // Create image load mock
+    const mockImage = {
+      src: '',
+      onload: null as (() => void) | null,
+      onerror: null as (() => void) | null,
+    }
+
+    vi.spyOn(global, 'Image').mockImplementation(() => mockImage as unknown as HTMLImageElement)
+
+    if (intersectionCallback) {
+      intersectionCallback([mockEntry])
+
+      // Trigger load
+      if (mockImage.onload) {
+        mockImage.onload()
+      }
+
+      await waitFor(() => {
+        const img = screen.getByAltText('Test')
+        expect(img).toHaveAttribute('src', '/test.jpg')
+      })
+    }
+  })
+
+  it('handles image load error', async () => {
+    let intersectionCallback: ((entries: IntersectionObserverEntry[]) => void) | undefined
+    const onError = vi.fn()
+
+    mockIntersectionObserver.mockImplementation((callback) => {
+      intersectionCallback = callback as (entries: IntersectionObserverEntry[]) => void
+      return {
+        observe: mockObserve,
+        disconnect: mockDisconnect,
