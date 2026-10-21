@@ -101,3 +101,7 @@ describe('MobileMenu', () => {
       expect(screen.getByText('Skills')).toBeInTheDocument()
       expect(screen.getByText('Projects')).toBeInTheDocument()
       expect(screen.getByText('Contact')).toBeInTheDocument()
+    })
+  })
+})
+
