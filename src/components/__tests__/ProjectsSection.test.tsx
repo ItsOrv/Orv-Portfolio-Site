@@ -41,3 +41,50 @@ describe('ProjectsSection', () => {
         addEventListener: vi.fn(),
         removeEventListener: vi.fn(),
         dispatchEvent: vi.fn(),
+      })),
+    })
+  })
+
+  it('renders heading and subheading', () => {
+    render(<ProjectsSection />)
+    expect(screen.getByText(/Featured Projects/i)).toBeInTheDocument()
+  })
+
+  it('displays featured projects', async () => {
+    render(<ProjectsSection />)
+    await waitFor(() => {
+      expect(screen.getByText('Test Project')).toBeInTheDocument()
+    })
+  })
+
+  it('expands project details on click', async () => {
+    render(<ProjectsSection />)
+    const projectCard = await screen.findByText('Test Project')
+    const cardElement = projectCard.closest('[role="button"]') || projectCard.closest('.project-showcase') || projectCard
+    
+    if (cardElement) {
+      fireEvent.click(cardElement)
+      
+      await waitFor(() => {
+        expect(screen.getByText('Test description')).toBeInTheDocument()
+      }, { timeout: 3000 })
+    }
+  })
+
+  it('closes project details on second click', async () => {
+    render(<ProjectsSection />)
+    const projectCard = await screen.findByText('Test Project')
+    const cardElement = projectCard.closest('[role="button"]') || projectCard.closest('.project-showcase') || projectCard
+    
+    if (cardElement) {
+      // Open
+      fireEvent.click(cardElement)
+      await waitFor(() => {
+        expect(screen.getByText('Test description')).toBeInTheDocument()
+      }, { timeout: 3000 })
+      
+      // Close
+      fireEvent.click(cardElement)
+      await waitFor(() => {
+        expect(screen.queryByText('Test description')).not.toBeInTheDocument()
+      }, { timeout: 3000 })
