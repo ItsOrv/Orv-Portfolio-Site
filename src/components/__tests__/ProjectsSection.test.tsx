@@ -88,3 +88,27 @@ describe('ProjectsSection', () => {
       await waitFor(() => {
         expect(screen.queryByText('Test description')).not.toBeInTheDocument()
       }, { timeout: 3000 })
+    }
+  })
+
+  it('handles keyboard navigation', async () => {
+    render(<ProjectsSection />)
+    const projectCard = await screen.findByText('Test Project')
+    const cardElement = projectCard.closest('[role="button"]') || projectCard.closest('.project-showcase') || projectCard
+    
+    if (cardElement) {
+      // Test Enter key
+      fireEvent.keyDown(cardElement, { key: 'Enter' })
+      await waitFor(() => {
+        expect(screen.getByText('Test description')).toBeInTheDocument()
+      }, { timeout: 3000 })
+      
+      // Test Escape key
+      fireEvent.keyDown(document, { key: 'Escape' })
+      await waitFor(() => {
+        expect(screen.queryByText('Test description')).not.toBeInTheDocument()
+      }, { timeout: 3000 })
+    }
+  })
+})
+
