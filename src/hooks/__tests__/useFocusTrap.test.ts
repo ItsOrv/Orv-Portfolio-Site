@@ -54,3 +54,7 @@ describe('useFocusTrap', () => {
     }
 
     // Verify container is set up
+    expect(container).toBeDefined()
+  })
+})
+
