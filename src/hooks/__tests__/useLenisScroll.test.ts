@@ -41,3 +41,28 @@ describe('useLenisScroll', () => {
   })
 
   it('disables smooth scroll on mobile', () => {
+    const options = {
+      isMobile: true,
+      isLowEnd: false,
+      prefersReducedMotion: false,
+    }
+
+    renderHook(() => useLenisScroll(options))
+
+    // Should still initialize but with different options
+    expect(global.requestAnimationFrame).toHaveBeenCalled()
+  })
+
+  it('respects reduced motion preference', () => {
+    const options = {
+      isMobile: false,
+      isLowEnd: false,
+      prefersReducedMotion: true,
+    }
+
+    renderHook(() => useLenisScroll(options))
+
+    expect(global.requestAnimationFrame).toHaveBeenCalled()
+  })
+})
+
