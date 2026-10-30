@@ -61,3 +61,17 @@ export const useGSAPAnimations = (options: UseGSAPAnimationsOptions) => {
             gsap.set(section as Element, { opacity: 1, y: 0, scale: 1 })
           }
         })
+      }
+    } catch (error) {
+      console.warn('GSAP initialization failed:', error)
+    }
+
+    return () => {
+      // Cleanup ScrollTrigger
+      ScrollTrigger.getAll().forEach(trigger => trigger.kill())
+    }
+    // Dependencies are intentionally specific properties, not the whole options object
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [options.isLowEnd, options.prefersReducedMotion])
+}
+
