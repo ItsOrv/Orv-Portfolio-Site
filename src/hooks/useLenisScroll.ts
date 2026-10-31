@@ -31,3 +31,50 @@ export const useLenisScroll = (options: UseLenisScrollOptions) => {
 
     lenisRef.current = lenis
 
+    let rafId: number | null = null
+    function raf(time: number) {
+      lenis.raf(time)
+      rafId = requestAnimationFrame(raf)
+    }
+
+    rafId = requestAnimationFrame(raf)
+    rafIdRef.current = rafId
+
+    // Smooth navigation scrolling
+    const handleNavClick = (e: Event) => {
+      e.preventDefault()
+      const link = e.currentTarget as HTMLAnchorElement
+      const targetId = link.getAttribute('href')?.slice(1)
+      if (targetId) {
+        const target = document.getElementById(targetId)
+        if (target) {
+          lenis.scrollTo(target, {
+            offset: -100,
+            duration: 1.5,
+          })
+        }
+      }
+    }
+
+    const navLinks = document.querySelectorAll('a[href^="#"]')
+    navLinks.forEach(link => {
+      link.addEventListener('click', handleNavClick)
+    })
+
+    return () => {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId)
+        rafId = null
+      }
+      if (rafIdRef.current !== null) {
+        cancelAnimationFrame(rafIdRef.current)
+        rafIdRef.current = null
+      }
+      lenis.destroy()
+      navLinks.forEach(link => {
+        link.removeEventListener('click', handleNavClick)
+      })
+    }
+    // Dependencies are intentionally specific properties, not the whole options object
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [options.isMobile, options.isLowEnd, options.prefersReducedMotion])
