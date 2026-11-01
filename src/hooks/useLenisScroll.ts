@@ -78,3 +78,7 @@ export const useLenisScroll = (options: UseLenisScrollOptions) => {
     // Dependencies are intentionally specific properties, not the whole options object
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [options.isMobile, options.isLowEnd, options.prefersReducedMotion])
+
+  return lenisRef.current
+}
+
