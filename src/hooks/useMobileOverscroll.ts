@@ -41,3 +41,17 @@ export const useMobileOverscroll = (isMobile: boolean) => {
       if (e.touches[0]) {
         lastTouchYRef.current = e.touches[0].clientY
       }
+      preventOverscroll(e)
+    }
+    
+    document.addEventListener('touchstart', handleTouchStart, { passive: false })
+    document.addEventListener('touchmove', preventOverscroll, { passive: false })
+    
+    return () => {
+      document.removeEventListener('touchstart', handleTouchStart)
+      document.removeEventListener('touchmove', preventOverscroll)
+      document.body.style.overscrollBehaviorY = ''
+    }
+  }, [isMobile])
+}
+
