@@ -53,3 +53,23 @@ class ErrorHandler {
     }
   }
 
+  /**
+   * Create user-friendly error message
+   */
+  getUserMessage(error: Error | string): string {
+    if (error instanceof Error) {
+      // Map technical errors to user-friendly messages
+      if (error.message.includes('network') || error.message.includes('fetch')) {
+        return 'Network error. Please check your connection and try again.'
+      }
+      if (error.message.includes('timeout')) {
+        return 'Request timed out. Please try again.'
+      }
+      return 'Something went wrong. Please try again.'
+    }
+    return String(error)
+  }
+}
+
+export const errorHandler = new ErrorHandler()
+
