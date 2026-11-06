@@ -25,3 +25,12 @@ export const registerServiceWorker = () => {
         .catch((error) => {
           console.warn('Service Worker registration failed:', error)
         })
+    })
+
+    // Handle service worker updates
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      window.location.reload()
+    })
+  }
+}
+
