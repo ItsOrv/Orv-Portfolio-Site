@@ -55,3 +55,45 @@ export const githubConfig: GitHubConfig = {
 - ✅ **Status**: بر اساس آخرین push (90+ روز = completed)
 - ✅ **Featured**: پروژه‌هایی با 5+ stars یا 2+ forks
 - ✅ **Image**: از Open Graph GitHub استفاده می‌شود
+
+### 5. دکمه Refresh
+
+در صفحه Projects، کنار عنوان یک دکمه Refresh وجود دارد که می‌توانید برای به‌روزرسانی دستی استفاده کنید.
+
+### 6. مثال Manual Project
+
+```typescript
+{
+  id: 'my-special-project',
+  title: 'My Special Project',
+  description: 'A comprehensive description of what this project does, its features, and impact.',
+  shortDescription: 'A brief one-line description',
+  githubUrl: 'https://github.com/ItsOrv/my-special-project',
+  liveUrl: 'https://my-special-project.vercel.app', // اختیاری
+  category: 'web-development',
+  technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Prisma'],
+  featured: true,
+  status: 'in-progress',
+}
+```
+
+### 7. Troubleshooting
+
+**مشکل**: پروژه‌ها نمایش داده نمی‌شوند
+- ✅ مطمئن شوید username درست است
+- ✅ پروژه‌ها باید public باشند
+- ✅ در `ignoreRepos` نباشند
+- ✅ Console را برای خطاها بررسی کنید
+
+**مشکل**: Cache قدیمی
+- ✅ دکمه Refresh را کلیک کنید
+- ✅ یا در Console: `localStorage.removeItem('github_projects_cache')`
+
+**مشکل**: Rate Limit
+- ✅ GitHub API بدون auth: 60 request/hour
+- ✅ اگر بیشتر نیاز دارید، می‌توانید Personal Access Token اضافه کنید (در آینده)
+
+---
+
+**نکته**: بعد از تغییر `github.ts`، صفحه را refresh کنید تا تغییرات اعمال شوند.
+
