@@ -52,3 +52,20 @@
 - ✅ `useGitHubProjects.test.ts` - 3 تست
 - ✅ همه تست‌ها Pass شدند
 
+### نحوه استفاده
+
+1. **در مرورگر:** فایل `test-github-integration.html` را باز کنید
+2. **در کد:** سیستم به صورت خودکار کار می‌کند
+3. **Cache:** نتایج در localStorage ذخیره می‌شوند
+
+### نکات
+- ⏰ Update Interval: هر 1 ساعت
+- 💾 Cache Duration: 1 ساعت
+- 🔄 Manual Refresh: دکمه Refresh در UI
+- 🚫 Ignore List: در `src/config/github.ts` تنظیم کنید
+
+---
+
+**تاریخ تست:** 2025-01-27  
+**وضعیت:** ✅ **همه چیز کار می‌کند!**
+
