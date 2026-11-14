@@ -107,6 +107,13 @@ const ProjectsSection = () => {
             <div className="mt-4 p-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm">
               Error loading projects: {error}
             </div>
+          )}
+          {loading && (
+            <div className="mt-4 text-slate-400 text-sm flex items-center justify-center gap-2">
+              <RefreshCw className="w-4 h-4 animate-spin" />
+              Loading projects from GitHub...
+            </div>
+          )}
         </motion.div>
 
         <div className="space-y-8">
