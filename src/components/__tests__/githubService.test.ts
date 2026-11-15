@@ -25,3 +25,51 @@ describe('GitHub Service', () => {
     githubConfig.ignoreRepos = [...originalIgnoreRepos]
   })
 
+  it('fetches projects from GitHub API', async () => {
+    const mockRepos = [
+      {
+        id: 1,
+        name: 'test-repo',
+        full_name: 'ItsOrv/test-repo',
+        description: 'Test repository',
+        html_url: 'https://github.com/ItsOrv/test-repo',
+        homepage: null,
+        language: 'TypeScript',
+        topics: ['react', 'typescript'],
+        created_at: '2024-01-01T00:00:00Z',
+        updated_at: '2024-01-02T00:00:00Z',
+        pushed_at: '2024-01-02T00:00:00Z',
+        stargazers_count: 10,
+        forks_count: 2,
+        archived: false,
+        disabled: false,
+        private: false,
+      },
+    ]
+
+    vi.mocked(fetch).mockResolvedValue({
+      ok: true,
+      json: async () => mockRepos,
+    } as Response)
+
+    const projects = await fetchGitHubProjects()
+
+    expect(fetch).toHaveBeenCalledWith(
+      expect.stringContaining(`users/${githubConfig.username}/repos`),
+      expect.any(Object)
+    )
+    expect(projects.length).toBeGreaterThan(0)
+    expect(projects[0].id).toBe('github-1')
+    expect(projects[0].title).toBe('Test Repo')
+  })
+
+  it('filters out ignored repositories', async () => {
+    const mockRepos = [
+      {
+        id: 1,
+        name: 'ignored-repo',
+        full_name: 'ItsOrv/ignored-repo',
+        description: 'Should be ignored',
+        html_url: 'https://github.com/ItsOrv/ignored-repo',
+        homepage: null,
+        language: 'JavaScript',
