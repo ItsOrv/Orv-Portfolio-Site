@@ -73,3 +73,51 @@ describe('GitHub Service', () => {
         html_url: 'https://github.com/ItsOrv/ignored-repo',
         homepage: null,
         language: 'JavaScript',
+        topics: [],
+        created_at: '2024-01-01T00:00:00Z',
+        updated_at: '2024-01-02T00:00:00Z',
+        pushed_at: '2024-01-02T00:00:00Z',
+        stargazers_count: 0,
+        forks_count: 0,
+        archived: false,
+        disabled: false,
+        private: false,
+      },
+    ]
+
+    // Temporarily add to ignore list
+    githubConfig.ignoreRepos.push('ignored-repo')
+
+    vi.mocked(fetch).mockResolvedValue({
+      ok: true,
+      json: async () => mockRepos,
+    } as Response)
+
+    const projects = await fetchGitHubProjects()
+
+    expect(projects.length).toBe(0)
+  })
+
+  it('filters out private, archived, and disabled repos', async () => {
+    const mockRepos = [
+      {
+        id: 1,
+        name: 'private-repo',
+        private: true,
+        archived: false,
+        disabled: false,
+      },
+      {
+        id: 2,
+        name: 'archived-repo',
+        private: false,
+        archived: true,
+        disabled: false,
+      },
+      {
+        id: 3,
+        name: 'disabled-repo',
+        private: false,
+        archived: false,
+        disabled: true,
+      },
