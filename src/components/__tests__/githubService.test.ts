@@ -121,3 +121,51 @@ describe('GitHub Service', () => {
         archived: false,
         disabled: true,
       },
+      {
+        id: 4,
+        name: 'valid-repo',
+        full_name: 'ItsOrv/valid-repo',
+        description: 'Valid',
+        html_url: 'https://github.com/ItsOrv/valid-repo',
+        homepage: null,
+        language: 'TypeScript',
+        topics: [],
+        created_at: '2024-01-01T00:00:00Z',
+        updated_at: '2024-01-02T00:00:00Z',
+        pushed_at: '2024-01-02T00:00:00Z',
+        stargazers_count: 0,
+        forks_count: 0,
+        private: false,
+        archived: false,
+        disabled: false,
+      },
+    ]
+
+    vi.mocked(fetch).mockResolvedValue({
+      ok: true,
+      json: async () => mockRepos,
+    } as Response)
+
+    const projects = await fetchGitHubProjects()
+
+    expect(projects.length).toBe(1)
+    expect(projects[0].id).toBe('github-4')
+  })
+
+  it('merges manual projects with GitHub projects', () => {
+    const githubProjects: Project[] = [
+      {
+        id: 'github-1',
+        title: 'GitHub Project',
+        description: 'From GitHub',
+        shortDescription: 'From GitHub',
+        image: '',
+        technologies: ['TypeScript'],
+        category: 'web-development',
+        status: 'completed',
+        featured: false,
+        githubUrl: 'https://github.com/test/repo',
+        startDate: '2024-01-01',
+        challenges: [],
+        solutions: [],
+        results: [],
