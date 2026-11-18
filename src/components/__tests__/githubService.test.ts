@@ -169,3 +169,49 @@ describe('GitHub Service', () => {
         challenges: [],
         solutions: [],
         results: [],
+        screenshots: [],
+        tags: [],
+        difficulty: 'intermediate',
+        timeSpent: '1 month',
+      },
+    ]
+
+    const manualProjects = [
+      {
+        id: 'manual-1',
+        title: 'Manual Project',
+        description: 'Manual description',
+        shortDescription: 'Manual',
+        githubUrl: 'https://github.com/test/manual',
+        category: 'web-development',
+        technologies: ['React'],
+      },
+    ]
+
+    const merged = mergeProjects(githubProjects, manualProjects)
+
+    expect(merged.length).toBe(2)
+    expect(merged.find(p => p.id === 'github-1')).toBeDefined()
+    expect(merged.find(p => p.id === 'manual-1')).toBeDefined()
+  })
+
+  it('handles API errors gracefully', async () => {
+    vi.mocked(fetch).mockRejectedValue(new Error('Network error'))
+
+    const projects = await fetchGitHubProjects()
+
+    expect(projects).toEqual([])
+  })
+
+  it('handles non-ok responses', async () => {
+    vi.mocked(fetch).mockResolvedValue({
+      ok: false,
+      status: 404,
+    } as Response)
+
+    const projects = await fetchGitHubProjects()
+
+    expect(projects).toEqual([])
+  })
+})
+
