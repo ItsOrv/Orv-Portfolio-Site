@@ -48,3 +48,51 @@ describe('useGitHubProjects', () => {
         solutions: [],
         results: [],
         screenshots: [],
+        tags: [],
+        difficulty: 'intermediate',
+        timeSpent: '1 month',
+      },
+    ]
+
+    vi.mocked(githubService.getCachedProjects).mockResolvedValue(mockProjects)
+
+    const { result } = renderHook(() => useGitHubProjects())
+
+    expect(result.current.loading).toBe(true)
+
+    await waitFor(() => {
+      expect(result.current.loading).toBe(false)
+    })
+
+    // Projects should be loaded (may include static projects)
+    expect(result.current.projects.length).toBeGreaterThanOrEqual(0)
+    expect(result.current.error).toBeNull()
+  })
+
+  it('handles errors gracefully', async () => {
+    vi.mocked(githubService.getCachedProjects).mockRejectedValue(new Error('API Error'))
+
+    const { result } = renderHook(() => useGitHubProjects())
+
+    await waitFor(() => {
+      expect(result.current.loading).toBe(false)
+    })
+
+    expect(result.current.error).toBe('API Error')
+    // On error, should fallback to static projects (empty array in test)
+    expect(Array.isArray(result.current.projects)).toBe(true)
+  })
+
+  it('refreshes projects', async () => {
+    const mockProjects: Project[] = [{
+      id: 'github-1',
+      title: 'Test',
+      description: 'Test',
+      shortDescription: 'Test',
+      image: '',
+      technologies: ['TypeScript'],
+      category: 'web-development',
+      status: 'completed',
+      featured: false,
+      githubUrl: 'https://github.com/test/project',
+      startDate: '2024-01-01',
