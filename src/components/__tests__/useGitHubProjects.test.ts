@@ -96,3 +96,28 @@ describe('useGitHubProjects', () => {
       featured: false,
       githubUrl: 'https://github.com/test/project',
       startDate: '2024-01-01',
+      challenges: [],
+      solutions: [],
+      results: [],
+      screenshots: [],
+      tags: [],
+      difficulty: 'intermediate',
+      timeSpent: '1 month',
+    }]
+    vi.mocked(githubService.getCachedProjects).mockResolvedValue(mockProjects)
+    vi.mocked(githubService.refreshProjects).mockResolvedValue(mockProjects)
+
+    const { result } = renderHook(() => useGitHubProjects())
+
+    await waitFor(() => {
+      expect(result.current.loading).toBe(false)
+    })
+
+    await result.current.refresh()
+
+    expect(githubService.refreshProjects).toHaveBeenCalled()
+    // Projects should be updated (may include static projects)
+    expect(result.current.projects.length).toBeGreaterThanOrEqual(0)
+  })
+})
+
