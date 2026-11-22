@@ -21,3 +21,19 @@ export interface ManualProject {
   technologies: string[]
   featured?: boolean
   status?: 'completed' | 'in-progress' | 'planned'
+  [key: string]: unknown
+}
+
+export const githubConfig: GitHubConfig = {
+  username: 'ItsOrv', // Your GitHub username
+  ignoreRepos: [
+    // Add repository names to ignore here
+    // Example: 'old-project', 'test-repo'
+  ],
+  manualProjects: [
+    // Add manual projects here if needed
+    // They will be merged with GitHub projects
+  ],
+  updateInterval: 60 * 60 * 1000, // 1 hour in milliseconds
+}
+
