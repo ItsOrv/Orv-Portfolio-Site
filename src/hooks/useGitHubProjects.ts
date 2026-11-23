@@ -21,3 +21,51 @@ export const useGitHubProjects = () => {
         const githubProjects = await getCachedProjects()
         // Merge with static projects
         const allProjects = mergeProjects(githubProjects, githubConfig.manualProjects)
+        // Add static projects (they take priority)
+        const projectMap = new Map<string, Project>()
+        staticProjects.forEach(project => {
+          projectMap.set(project.id, project)
+        })
+        allProjects.forEach(project => {
+          if (!projectMap.has(project.id)) {
+            projectMap.set(project.id, project)
+          }
+        })
+        setProjects(Array.from(projectMap.values()))
+        setLastUpdate(new Date())
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Failed to load projects')
+        console.error('Error loading projects:', err)
+        // Fallback to static projects on error
+        setProjects(staticProjects)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    loadProjects()
+  }, [])
+
+  const refresh = async () => {
+    try {
+      setLoading(true)
+      setError(null)
+      const githubProjects = await refreshProjects()
+      // Merge with static projects
+      const allProjects = mergeProjects(githubProjects, githubConfig.manualProjects)
+      // Add static projects (they take priority)
+      const projectMap = new Map<string, Project>()
+      staticProjects.forEach(project => {
+        projectMap.set(project.id, project)
+      })
+      allProjects.forEach(project => {
+        if (!projectMap.has(project.id)) {
+          projectMap.set(project.id, project)
+        }
+      })
+      setProjects(Array.from(projectMap.values()))
+      setLastUpdate(new Date())
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to refresh projects')
+      console.error('Error refreshing projects:', err)
+      // Fallback to static projects on error
