@@ -69,3 +69,39 @@ export const useGitHubProjects = () => {
       setError(err instanceof Error ? err.message : 'Failed to refresh projects')
       console.error('Error refreshing projects:', err)
       // Fallback to static projects on error
+      setProjects(staticProjects)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return {
+    projects,
+    loading,
+    error,
+    lastUpdate,
+    refresh,
+  }
+}
+
+/**
+ * Hook to get featured projects (static + GitHub)
+ */
+export const useFeaturedProjects = () => {
+  const { projects, loading } = useGitHubProjects()
+  const [featuredProjects, setFeaturedProjects] = useState<Project[]>([])
+
+  useEffect(() => {
+    if (!loading && projects.length > 0) {
+      // Filter featured projects from all projects
+      const featured = projects.filter(p => p.featured)
+      setFeaturedProjects(featured)
+    } else if (!loading) {
+      // Fallback to static featured projects
+      setFeaturedProjects(getStaticFeaturedProjects())
+    }
+  }, [projects, loading])
+
+  return featuredProjects
+}
+

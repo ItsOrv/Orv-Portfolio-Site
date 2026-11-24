@@ -119,12 +119,22 @@
 @layer components {
   /* Ultra-premium card system */
   .premium-card {
-    @apply relative bg-slate-900/40 backdrop-blur-xl border border-slate-800/50 rounded-2xl p-8
+    @apply relative bg-slate-900/40 backdrop-blur-xl border border-slate-800/50 rounded-2xl
            shadow-xl hover:shadow-2xl transition-all duration-300 ease-out
-           hover:bg-slate-900/60 hover:border-slate-700/50 overflow-hidden;
+           hover:bg-slate-900/60 hover:border-slate-700/50;
     /* Performance optimizations */
     will-change: transform, box-shadow;
     transform: translateZ(0);
+    /* Default overflow, can be overridden */
+    overflow: hidden;
+    /* Padding with extra space for hover effects */
+    padding: 2rem;
+  }
+
+  /* Allow overflow for cards with hover scale effects */
+  .premium-card.overflow-visible,
+  .premium-card[style*="overflow: visible"] {
+    overflow: visible !important;
   }
 
   .premium-card::before {
