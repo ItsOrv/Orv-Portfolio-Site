@@ -68,3 +68,51 @@ const repoToProject = (repo: GitHubRepo): Project => {
   // Create short description from full description
   const shortDescription = repo.description 
     ? (repo.description.length > 120 ? repo.description.substring(0, 120) + '...' : repo.description)
+    : 'No description available'
+
+  return {
+    id: `github-${repo.id}`,
+    title: repo.name.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
+    description: repo.description || 'No description available',
+    shortDescription,
+    image: `https://opengraph.githubassets.com/1/${repo.full_name}`,
+    technologies: technologies.length > 0 ? technologies : ['JavaScript', 'TypeScript'],
+    category: getCategory(),
+    status: getStatus(),
+    featured: repo.stargazers_count > 5 || repo.forks_count > 2,
+    githubUrl: repo.html_url,
+    liveUrl: repo.homepage || undefined,
+    startDate: repo.created_at.split('T')[0],
+    endDate: repo.archived ? repo.updated_at.split('T')[0] : undefined,
+    challenges: [],
+    solutions: [],
+    results: [],
+    screenshots: [],
+    tags: repo.topics,
+    difficulty: repo.stargazers_count > 10 ? 'advanced' : repo.stargazers_count > 5 ? 'intermediate' : 'beginner',
+    timeSpent: 'Ongoing',
+  }
+}
+
+/**
+ * Fetch projects from GitHub API
+ */
+export const fetchGitHubProjects = async (): Promise<Project[]> => {
+  try {
+    const { username, ignoreRepos } = githubConfig
+    
+    // Fetch all public repositories
+    const response = await fetch(
+      `https://api.github.com/users/${username}/repos?per_page=100&sort=updated&type=all`,
+      {
+        headers: {
+          'Accept': 'application/vnd.github.v3+json',
+        },
+      }
+    )
+
+    if (!response.ok) {
+      throw new Error(`GitHub API error: ${response.status}`)
+    }
+
+    const repos: GitHubRepo[] = await response.json()
