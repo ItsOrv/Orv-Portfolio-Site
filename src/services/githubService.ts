@@ -116,3 +116,51 @@ export const fetchGitHubProjects = async (): Promise<Project[]> => {
     }
 
     const repos: GitHubRepo[] = await response.json()
+
+    // Filter out ignored repos, private repos, archived, and disabled
+    const filteredRepos = repos.filter(repo => 
+      !repo.private &&
+      !repo.archived &&
+      !repo.disabled &&
+      !ignoreRepos.includes(repo.name)
+    )
+
+    // Convert to Project format
+    const projects = filteredRepos.map(repoToProject)
+
+    return projects
+  } catch (error) {
+    console.error('Failed to fetch GitHub projects:', error)
+    return []
+  }
+}
+
+/**
+ * Merge manual projects with GitHub projects
+ */
+export const mergeProjects = (githubProjects: Project[], manualProjects: ManualProject[]): Project[] => {
+  const manualProjectsFormatted: Project[] = manualProjects.map(manual => ({
+    id: manual.id,
+    title: manual.title,
+    description: manual.description,
+    shortDescription: manual.shortDescription,
+    image: '',
+    technologies: manual.technologies,
+    category: manual.category,
+    status: manual.status || 'completed',
+    featured: manual.featured ?? false,
+    githubUrl: manual.githubUrl,
+    liveUrl: manual.liveUrl,
+    startDate: new Date().toISOString().split('T')[0],
+    challenges: [],
+    solutions: [],
+    results: [],
+    screenshots: [],
+    tags: [],
+    difficulty: 'intermediate',
+    timeSpent: 'Unknown',
+  }))
+
+  // Combine and remove duplicates (manual projects take priority)
+  const allProjects = [...manualProjectsFormatted, ...githubProjects]
+  const uniqueProjects = new Map<string, Project>()
