@@ -164,3 +164,51 @@ export const mergeProjects = (githubProjects: Project[], manualProjects: ManualP
   // Combine and remove duplicates (manual projects take priority)
   const allProjects = [...manualProjectsFormatted, ...githubProjects]
   const uniqueProjects = new Map<string, Project>()
+  
+  allProjects.forEach(project => {
+    if (!uniqueProjects.has(project.id)) {
+      uniqueProjects.set(project.id, project)
+    }
+  })
+
+  return Array.from(uniqueProjects.values())
+}
+
+/**
+ * Get cached projects or fetch new ones
+ */
+export const getCachedProjects = async (): Promise<Project[]> => {
+  // Check cache first
+  const cached = localStorage.getItem(CACHE_KEY)
+  if (cached) {
+    try {
+      const { projects, timestamp }: CachedProjects = JSON.parse(cached)
+      const now = Date.now()
+      
+      // Return cached if still valid
+      if (now - timestamp < CACHE_DURATION) {
+        return projects
+      }
+    } catch (error) {
+      console.warn('Failed to parse cached projects:', error)
+    }
+  }
+
+  // Fetch new projects
+  const githubProjects = await fetchGitHubProjects()
+  const allProjects = mergeProjects(githubProjects, githubConfig.manualProjects)
+
+  // Cache the results
+  const cacheData: CachedProjects = {
+    projects: allProjects,
+    timestamp: Date.now(),
+  }
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify(cacheData))
+  } catch (error) {
+    console.warn('Failed to cache projects:', error)
+  }
+
+  return allProjects
+}
+
