@@ -212,3 +212,51 @@ export const getCachedProjects = async (): Promise<Project[]> => {
   return allProjects
 }
 
+/**
+ * Force refresh projects (bypass cache)
+ */
+export const refreshProjects = async (): Promise<Project[]> => {
+  localStorage.removeItem(CACHE_KEY)
+  return getCachedProjects()
+}
+
+/**
+ * Initialize background sync
+ */
+export const initProjectSync = () => {
+  if (typeof window === 'undefined') return
+
+  // Check if we need to update
+  const checkAndUpdate = async () => {
+    try {
+      const cached = localStorage.getItem(CACHE_KEY)
+      if (cached) {
+        try {
+          const { timestamp }: CachedProjects = JSON.parse(cached)
+          const now = Date.now()
+          
+          // Update if cache is expired
+          if (now - timestamp >= CACHE_DURATION) {
+            await refreshProjects()
+            console.log('Projects updated from GitHub')
+          }
+        } catch (error) {
+          console.warn('Failed to check cache:', error)
+        }
+      } else {
+        // No cache, fetch initial data
+        await getCachedProjects()
+      }
+    } catch (error) {
+      console.warn('Failed to sync projects:', error)
+    }
+  }
+
+  // Initial check
+  checkAndUpdate()
+
+  // Set up interval for periodic updates
+  const intervalId = setInterval(checkAndUpdate, githubConfig.updateInterval)
+
+  // Also update when page becomes visible (if user returns after a while)
+  const handleVisibilityChange = () => {
