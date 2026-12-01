@@ -260,3 +260,17 @@ export const initProjectSync = () => {
 
   // Also update when page becomes visible (if user returns after a while)
   const handleVisibilityChange = () => {
+    if (!document.hidden) {
+      checkAndUpdate()
+    }
+  }
+  
+  document.addEventListener('visibilitychange', handleVisibilityChange)
+
+  // Cleanup function (though this runs for app lifetime)
+  return () => {
+    clearInterval(intervalId)
+    document.removeEventListener('visibilitychange', handleVisibilityChange)
+  }
+}
+
